@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggestion: Should and Must</title>
+<meta name="claude:search" content="Game belajar Bahasa Inggris kelas VIII tentang Suggestion: should, shouldn't, must, mustn't, have to dan don't have to. Siswa menelusuri peta level bersama robot lampu lalu lintas, menyeret kata, memutar roda masalah, bermain kartu memori, menebak rambu, memperbaiki kalimat salah, menonton video, dan menyelesaikan arena kuis berbintang. Mirip aplikasi belajar bahasa berbasis level dengan warna kuning, hijau saran, dan merah aturan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff8e6;--card:#fff;--ink:#1d2340;--mut:#5d6385;--line:#eadfc4;--sun:#ffc531;--navy:#1d2340;--sh:#13a05f;--shd:#0c7a47;--shs:#dcf7e8;--mu:#e2453d;--mud:#b02d27;--mus:#ffe3e0;--ask:#7a4bd6;--obl:#2563c9;--res:#c47a0c;--sky:#bfe6ff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121530;--card:#1d2246;--ink:#f0f2ff;--mut:#aab0d8;--line:#2f3663;--navy:#0b0e22;--sh:#35d389;--shd:#1f9d63;--shs:#153829;--mu:#ff6b63;--mud:#d2453d;--mus:#3d1d24;--ask:#a98bff;--obl:#6ea2ff;--res:#ffb547;--sky:#1a2150}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121530;--card:#1d2246;--ink:#f0f2ff;--mut:#aab0d8;--line:#2f3663;--navy:#0b0e22;--sh:#35d389;--shd:#1f9d63;--shs:#153829;--mu:#ff6b63;--mud:#d2453d;--mus:#3d1d24;--ask:#a98bff;--obl:#6ea2ff;--res:#ffb547;--sky:#1a2150}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0 0 .35em}
+button{font:inherit;font-weight:800;color:inherit;cursor:pointer;min-height:44px;border-radius:16px;border:2px solid var(--line);border-bottom-width:5px;background:var(--card);padding:8px 16px;transition:transform .12s,filter .2s}
+button:hover{filter:brightness(1.05)}button:active{transform:translateY(3px);border-bottom-width:2px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--obl);outline-offset:2px}
+.g{background:var(--sh);border-color:var(--shd);color:#fff}.r{background:var(--mu);border-color:var(--mud);color:#fff}.n{background:var(--navy);border-color:#000;color:#fff}.y{background:var(--sun);border-color:#d99a00;color:#1d2340}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hud{position:fixed;top:0;left:0;right:0;z-index:80;height:62px;display:flex;align-items:center;gap:10px;padding:0 clamp(10px,3vw,24px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Baloo 2";font-weight:800;font-size:20px;margin-right:auto;background:none;border:0;padding:0;min-height:44px}
+.logo:active{transform:none}
+.logo i{display:grid;grid-template-rows:1fr 1fr 1fr;gap:2px;padding:4px;width:22px;height:44px;border-radius:8px;background:var(--navy)}
+.logo i b{border-radius:50%;background:var(--mu)}.logo i b+b{background:var(--sun)}.logo i b+b+b{background:var(--sh)}
+.pill{display:flex;align-items:center;gap:6px;font-weight:900;border-radius:99px;padding:6px 12px;background:var(--card);border:2px solid var(--line);white-space:nowrap}
+.pill svg{width:22px;height:22px}.pill.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.3) rotate(-8deg)}}
+#combo{display:none}#combo.on{display:flex;background:#ff8a1f;border-color:#d96500;color:#fff}
+.snd{width:44px;padding:0;display:grid;place-items:center}.snd svg{width:22px;height:22px}
+@media(max-width:560px){.logo span{display:none}}
+</style>
+<header class="hud">
+  <button class="logo" id="home" aria-label="Kembali ke peta"><i><b></b><b></b><b></b></i><span>Should &amp; Must</span></button>
+  <div class="pill" id="combo" title="Jawaban benar berturut-turut"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3-1-4 1-7 1-9z" fill="#fff"/></svg><b id="comboN">0</b></div>
+  <div class="pill" id="stars" title="Bintang"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="#ffc531" stroke="#d99a00" stroke-width="1.2"/></svg><b id="starN">0</b></div>
+  <button class="snd" id="snd" aria-label="Suara aktif"></button>
+</header>
+
+<style>
+#map{padding-top:62px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky),var(--bg));padding:clamp(28px,5vw,60px) 0 40px}
+.hero .w{max-width:1100px;margin:auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(46px,8vw,92px)}.hero h1 .s{color:var(--sh)}.hero h1 .m{color:var(--mu)}
+.hero .k{font-weight:900;color:var(--mut);margin-bottom:8px}
+.hero p{font-size:clamp(17px,2vw,20px);font-weight:700;max-width:36ch}
+.go{font-size:20px;padding:12px 28px;min-height:60px;border-radius:20px}
+.cloud{position:absolute;background:#fff;border-radius:99px;opacity:.8;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:50%;height:160%;left:15%;bottom:20%}.cloud::after{width:40%;height:130%;right:12%;bottom:25%}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+:root[data-theme=dark] .cloud{opacity:.08}
+.big-tilo{width:min(340px,80%);justify-self:center;animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.bubble-hero{position:absolute;z-index:3;top:0;left:0;background:var(--card);border:3px solid var(--navy);border-radius:20px;padding:10px 14px;font-weight:900;max-width:220px;animation:pop .5s .4s backwards}
+.tp{max-width:1100px;margin:20px auto 0;padding:0 20px}
+.tp div{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 18px;font-weight:700}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.big-tilo{width:220px}.bubble-hero{display:none}}
+/* trail */
+.trail{--amp:170px;position:relative;max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.unit{position:relative;z-index:2;margin:34px 0 26px;border-radius:22px;padding:16px 20px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 6px 0 #0002}
+.unit h2{font-size:clamp(22px,3.4vw,28px);margin:0}.unit small{font-weight:800;opacity:.85}
+.nodes{position:relative;display:flex;flex-direction:column;align-items:center;gap:30px;padding-top:26px}
+.nd{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translateX(var(--x));width:150px}
+.node{width:88px;height:84px;border-radius:50%;padding:0;display:grid;place-items:center;border:0;border-bottom:8px solid #0003;background:var(--c);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent)}
+.node svg{width:44px;height:44px}.node:active{border-bottom-width:3px;transform:translateY(5px)}
+.nd b{font-family:"Baloo 2";font-size:17px;text-align:center;line-height:1.1}
+.st3{display:flex;gap:2px}.st3 svg{width:20px;height:20px}
+.nd.next .node{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--c) 18%,transparent)}}
+.start-tag{position:absolute;top:-38px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:2px 12px;font-weight:900;color:var(--c);animation:hop 1s ease-in-out infinite;white-space:nowrap}
+.start-tag::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--line);border-bottom:0}
+@keyframes hop{50%{transform:translateY(-6px)}}
+.walker{position:absolute;z-index:3;width:64px;left:0;top:0;transition:transform .7s cubic-bezier(.5,-0.3,.5,1.3);pointer-events:none}
+.deco{position:absolute;z-index:1;width:90px;opacity:.95}
+svg.path{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:visible}
+.rapor{max-width:760px;margin:0 auto 60px;padding:0 16px}
+.rapor .box{background:var(--navy);color:#fff;border-radius:24px;padding:22px}
+.rapor .row{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;align-items:center;font-weight:800;font-size:15px;margin-top:8px}
+.rapor .t{height:12px;border-radius:99px;background:#ffffff22;overflow:hidden}.rapor .t i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .6s}
+.rapor small{color:#aab0d6}
+@media(max-width:640px){.deco{display:none}.trail{--amp:70px}}
+@media(max-width:520px){.nd{width:120px}.rapor .row{grid-template-columns:110px minmax(0,1fr) 52px}}
+</style>
+<main id="map">
+  <div class="hero">
+    <div class="cloud" style="width:140px;height:40px;top:14%;animation-duration:48s"></div>
+    <div class="cloud" style="width:90px;height:28px;top:48%;animation-duration:36s;animation-delay:-20s"></div>
+    <div class="w">
+      <div>
+        <div class="k">Bahasa Inggris · Kelas VIII · Semester 1 · ATP 8.4 · 4 JP</div>
+        <h1>Suggestion: <span class="s">Should</span> &amp; <span class="m">Must</span></h1>
+        <p>Tilo, robot lampu lalu lintas, akan menemanimu menyelesaikan 11 level. Kumpulkan bintang dan jadilah juara saran!</p>
+        <button class="go g" id="startBtn">Mulai petualangan</button>
+      </div>
+      <div style="position:relative;display:grid"><div class="bubble-hero">Hi! Green means <span style="color:var(--sh)">should</span>, red means <span style="color:var(--mu)">must</span>!</div><div class="big-tilo" id="heroTilo"></div></div>
+    </div>
+  </div>
+  <div class="tp"><div><b>Tujuan pembelajaran:</b> kamu mampu memahami dan menggunakan ungkapan <b style="color:var(--sh)">should</b> dan <b style="color:var(--mu)">must</b> di lingkungan sekolah dan sekitar. Profil: mandiri, bernalar kritis, gotong royong.</div></div>
+  <div class="trail" id="trail"></div>
+  <div class="rapor"><div class="box"><h2 style="color:var(--sun)">Rapor bintang</h2><div style="font-size:22px;font-weight:900"><span id="totS">0</span> / <span id="maxS">0</span> bintang</div><div id="rep"></div>
+    <p style="margin:16px 0 0"><button id="resetAll" style="background:transparent;color:#fff;border-color:#ffffff44">Mulai ulang semua</button></p>
+    <p style="margin:14px 0 0"><small>Materi: Suggestion (Should and Must), Bahasa Inggris Kelas VIII Semester 1, ATP 8.4. Ilustrasi dibuat khusus untuk halaman ini.</small></p></div></div>
+</main>
+
+<style>
+.level{position:fixed;inset:62px 0 0;z-index:60;display:flex;flex-direction:column;background:var(--bg);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.3,1.1);visibility:hidden}
+.level.open{transform:none;visibility:visible}
+.lv-top{display:flex;align-items:center;gap:12px;padding:10px clamp(12px,3vw,28px);background:var(--lc);color:#fff}
+.lv-top h2{font-size:clamp(20px,3vw,26px);margin:0;flex:none}
+.lv-top .x{background:#ffffff26;border-color:#0002;color:#fff;width:44px;padding:0;flex:none}
+.dots{display:flex;gap:6px;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.dots i{width:28px;height:10px;border-radius:99px;background:#ffffff44;transition:.3s}.dots i.on{background:#fff;width:44px}.dots i.done{background:#ffffffaa}
+.lv-body{flex:1;overflow-y:auto;overflow-x:clip;-webkit-overflow-scrolling:touch}
+.lv-in{max-width:1100px;margin:auto;padding:16px clamp(12px,3vw,28px) 30px}
+.guide{display:flex;align-items:flex-end;gap:10px;margin-bottom:14px}
+.guide .tilo-s{width:70px;flex:none}
+.say{position:relative;background:var(--card);border:3px solid var(--navy);border-radius:20px;padding:12px 16px;font-weight:800;font-size:clamp(16px,2vw,18px);min-height:52px;flex:1;max-width:760px}
+.say::before{content:"";position:absolute;left:-14px;bottom:14px;border:10px solid transparent;border-right-color:var(--navy);border-left:0}
+:root[data-theme=dark] .say{border-color:var(--line)}
+.stage{animation:enter .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes enter{from{opacity:0;transform:translateX(50px)}}
+.stage.back{animation-name:enterb}@keyframes enterb{from{opacity:0;transform:translateX(-50px)}}
+.lv-nav{display:flex;gap:10px;justify-content:space-between;padding:10px clamp(12px,3vw,28px) calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg)}
+.lv-nav button{min-width:130px;min-height:52px;font-size:18px}
+.tilo-s.yay{animation:yay .6s}.tilo-s.oops{animation:oops .5s}
+@keyframes yay{30%{transform:translateY(-18px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+@keyframes oops{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.tilo .arm{transform-origin:94px 64px;animation:wave 1.6s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-22deg)}}
+.tilo .eye{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.toast{position:fixed;left:50%;top:76px;z-index:90;transform:translate(-50%,-30px);opacity:0;background:var(--navy);color:#fff;border-radius:16px;padding:10px 18px;font-weight:900;transition:.3s;pointer-events:none;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:95}
+</style>
+<section class="level" id="level" aria-modal="true" role="dialog">
+  <div class="lv-top"><button class="x" id="lvClose" aria-label="Kembali ke peta"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button><h2 id="lvTitle"></h2><div class="dots" id="dots"></div></div>
+  <div class="lv-body" id="lvBody"><div class="lv-in"><div class="guide"><div class="tilo-s" id="guideTilo"></div><div class="say" id="say" aria-live="polite"></div></div><div class="stage" id="stage"></div></div></div>
+  <div class="lv-nav"><button id="prev">← Kembali</button><button class="g" id="next">Lanjut →</button></div>
+</section>
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<style>
+.panel{background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:24px;padding:clamp(14px,3vw,24px)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:780px){.cols{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab{font-size:14px;font-weight:900;color:var(--mut);margin:10px 0 6px}
+.spk{width:38px;min-height:38px;height:38px;padding:0;border-radius:50%;display:inline-grid;place-items:center;vertical-align:middle;border-bottom-width:3px;flex:none}
+.spk svg{width:18px;height:18px}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:min(560px,90%);padding:10px 14px;border-radius:20px;background:var(--card);border:2px solid var(--line);display:flex;gap:10px;align-items:flex-start;opacity:0;transform:scale(.8);transform-origin:left bottom;transition:.35s cubic-bezier(.2,.9,.3,1.4)}
+.bub.show{opacity:1;transform:none}.bub.r{align-self:flex-end;background:var(--shs);border-color:transparent;transform-origin:right bottom}
+.bub .who{display:block;font-size:13px;font-weight:900;color:var(--mut)}.bub .tx{flex:1;font-weight:700}
+.bub .id{display:none;font-size:14px;color:var(--mut);font-style:italic;font-weight:600}.tr .bub .id{display:block}
+.typing{display:none;gap:5px;padding:12px 16px;border-radius:20px;background:var(--card);border:2px solid var(--line);align-self:flex-start}.typing.r{align-self:flex-end}
+.typing.on{display:flex}.typing i{width:9px;height:9px;border-radius:50%;background:var(--mut);animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-6px);opacity:.4}}
+/* drag & drop */
+.tray{display:flex;flex-wrap:wrap;gap:10px;padding:14px;border-radius:20px;border:3px dashed var(--line);min-height:76px;justify-content:center}
+.chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:10px 14px;font-weight:800;text-align:left;animation:pop .35s backwards}
+.chip.sel{outline:4px solid var(--sun);transform:translateY(-4px) rotate(-2deg)}.chip.lift{opacity:.3}
+.chip.s{border-color:var(--sh)}.chip.m{border-color:var(--mu)}.chip.v{border-color:var(--obl)}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:rotate(-4deg) scale(1.06);box-shadow:0 14px 30px #0004;margin:0}
+.zone{border-radius:22px;border:3px dashed var(--zc,var(--line));background:color-mix(in srgb,var(--zc,var(--line)) 10%,var(--card));padding:14px;min-height:150px;transition:.2s;display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.zone.hover{transform:scale(1.03);border-style:solid;background:color-mix(in srgb,var(--zc) 22%,var(--card))}
+.zone h3{display:flex;align-items:center;gap:8px;color:var(--zc);font-size:24px;margin:0}
+.zone .chip{cursor:default;animation:pop .35s}
+.no{animation:oops .45s}
+/* flip */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.flip{perspective:900px;padding:0;border:0;background:none;min-height:200px;text-align:left}
+.flip:active{transform:none}
+.flip .in{position:relative;width:100%;height:100%;min-height:200px;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:22px;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:6px;border:2px solid var(--line);border-bottom-width:6px}
+.flip .f{background:var(--card)}.flip .b{background:var(--navy);color:#fff;transform:rotateY(180deg);border-color:#000}
+.flip .f b{font-family:"Baloo 2";font-size:clamp(22px,3vw,28px);line-height:1.1}.flip small{font-weight:800;color:var(--mut)}.flip .b i{color:#c9cef0}
+.flip .f::after{content:"Ketuk untuk membalik ↻";font-size:13px;font-weight:900;color:var(--mut);margin-top:6px}
+/* tabs + formula */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{border-radius:99px;padding:6px 16px;font-size:15px}.tabs button.on{background:var(--navy);color:#fff;border-color:#000}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
+.formula span{font-family:"Baloo 2";font-size:clamp(24px,4vw,40px);font-weight:800;padding:4px 16px;border-radius:16px;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;animation:drop .5s cubic-bezier(.3,1.6,.5,1) backwards}
+.formula span.k{background:var(--sh);border-color:var(--shd);color:#fff}.formula span.km{background:var(--mu);border-color:var(--mud);color:#fff}
+@keyframes drop{from{transform:translateY(-60px) rotate(-10deg);opacity:0}}
+.ex{font-size:clamp(20px,2.6vw,26px);font-weight:900;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.exi{color:var(--mut);font-style:italic;font-weight:700}
+/* smash */
+.smash{display:grid;gap:14px}.smash .row button{font-size:20px;padding:12px 20px;position:relative}
+.smash button.boom{animation:boom .5s forwards;pointer-events:none}@keyframes boom{40%{transform:scale(1.25) rotate(6deg);background:var(--mu);color:#fff}100%{transform:scale(0);opacity:0}}
+.smash button.good{background:var(--sh);border-color:var(--shd);color:#fff;animation:yay .6s}
+/* builder slots */
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.slot{min-height:96px;border-radius:18px;border:3px dashed var(--zc);background:color-mix(in srgb,var(--zc) 8%,var(--card));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;cursor:pointer;transition:.2s;text-align:center}
+.slot.hover{transform:scale(1.05);border-style:solid}.slot small{font-weight:900;color:var(--zc);font-size:13px}
+.slot .chip{animation:drop .4s cubic-bezier(.3,1.6,.5,1)}
+.out{border-radius:22px;padding:18px;background:var(--navy);color:#fff}
+.out .s{font-family:"Baloo 2";font-size:clamp(24px,4vw,36px);font-weight:800;line-height:1.15;min-height:42px}.out .s .mod{color:var(--sun)}
+.out .t{color:#c9cef0;margin:4px 0 12px;font-weight:700}
+.meter{height:16px;border-radius:99px;background:#ffffff22;overflow:hidden}.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width .8s cubic-bezier(.3,1.5,.5,1),background .4s}
+.toggle{display:inline-flex;align-items:center;gap:10px;font-weight:900;cursor:pointer;min-height:44px}
+.toggle input{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:.25s;margin:0}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 2px 4px #0003}
+.toggle input:checked{background:var(--sh)}.toggle input:checked::after{left:25px}
+@media(max-width:560px){.slots{grid-template-columns:1fr}.slot{min-height:70px}}
+</style>
+
+<style>
+/* wheel */
+.wheelbox{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:center}
+.wheel{position:relative;width:min(100%,360px);margin:auto}
+.wheel svg.w{width:100%;height:auto;transition:transform 3.2s cubic-bezier(.15,.8,.2,1);filter:drop-shadow(0 8px 0 #0002)}
+.wheel .ptr{position:absolute;top:-6px;left:50%;width:34px;margin-left:-17px;z-index:2}
+.wheel .spin{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;font-size:18px;z-index:2}
+.advice{display:flex;flex-direction:column;gap:10px}
+.advice .bub{opacity:1;transform:none}.advice .q{background:color-mix(in srgb,var(--ask) 14%,var(--card));border-color:transparent}
+.advice .a{align-self:flex-end;background:var(--shs);border-color:transparent;animation:pop .4s}
+.advice em{font-style:normal;background:var(--sh);color:#fff;border-radius:8px;padding:0 6px}
+.advice .re{background:color-mix(in srgb,var(--res) 16%,var(--card));border-color:transparent;animation:pop .4s}
+.pat{font-family:"Baloo 2";font-weight:800;font-size:22px;color:var(--sh)}
+.resp button{font-size:14px;padding:6px 12px;border-bottom-width:3px}.resp .acc{color:var(--sh)}.resp .dec{color:var(--res)}
+@media(max-width:780px){.wheelbox{grid-template-columns:1fr}}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mc{perspective:700px;padding:0;border:0;background:none;aspect-ratio:4/3;min-height:0}
+.mc:active{transform:none}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.on .in,.mc.ok .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;padding:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center;font-weight:900;font-size:clamp(13px,1.8vw,17px);line-height:1.2}
+.mc .f{background:var(--navy);color:var(--sun);font-family:"Baloo 2";font-size:34px;border-bottom:6px solid #000}
+.mc .b{background:var(--card);border:2px solid var(--line);transform:rotateY(180deg)}
+.mc.ok .b{background:var(--shs);border-color:var(--sh);animation:yay .6s}
+@media(max-width:560px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* quick */
+.quick{text-align:center}.quick .q{font-family:"Baloo 2";font-size:clamp(24px,4vw,36px);font-weight:800;margin:14px 0}
+.quick .q u{text-decoration:none;display:inline-block;min-width:110px;border-bottom:4px dotted var(--mut);color:var(--obl)}
+.timer{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.timer i{display:block;height:100%;background:var(--sun);width:100%}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.big2 button{min-height:72px;font-size:22px}
+/* signs */
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.sign{background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:22px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.sign svg{width:92px;height:92px;transition:transform .4s}.sign:hover svg{transform:rotate(-8deg) scale(1.08)}
+.sign .q{font-weight:800}.sign .q u{text-decoration:none;display:inline-block;min-width:44px;border-bottom:3px dotted var(--mut)}
+.sign .ans{display:none;font-weight:700;font-size:14px;color:var(--mut)}
+.sign.ok{border-color:var(--sh);background:var(--shs)}.sign.ok .ans{display:block}.sign.ok .opts{display:none}.sign.ok svg{animation:yay .6s}.sign.ok u{color:var(--mu);border:0}
+/* swipe */
+.deck{position:relative;height:260px;max-width:520px;margin:10px auto 0}
+.sc{position:absolute;inset:0;border-radius:26px;background:var(--card);border:3px solid var(--line);border-bottom-width:8px;display:grid;place-items:center;padding:26px;text-align:center;font-family:"Baloo 2";font-weight:800;font-size:clamp(22px,3.4vw,30px);line-height:1.2;cursor:grab;touch-action:none;transition:transform .35s,opacity .35s;user-select:none;-webkit-user-select:none}
+.sc.back{transform:translateY(14px) scale(.94);opacity:.55;pointer-events:none}
+.sc .hint{position:absolute;top:16px;font-family:Nunito;font-size:15px;font-weight:900;padding:4px 12px;border-radius:99px;opacity:0;transition:.15s;color:#fff}
+.sc .hl{left:16px;background:var(--sh)}.sc .hr{right:16px;background:var(--mu)}
+.vsbox{border-radius:26px;padding:clamp(16px,3vw,28px);transition:background .5s;background:var(--vbg)}
+.vsbox h3{font-size:clamp(40px,7vw,72px);color:var(--vc);margin:0;transition:color .4s}
+.vsbox dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;margin:12px 0 0;font-weight:800}.vsbox dt{color:var(--mut);font-size:14px}.vsbox dd{margin:0}
+.bigtog{display:flex;justify-content:center;margin:6px 0 16px}
+.bigtog button{min-width:150px;font-size:22px;border-radius:0}.bigtog button:first-child{border-radius:18px 0 0 18px}.bigtog button:last-child{border-radius:0 18px 18px 0}
+.bigtog button.on.sh{background:var(--sh);color:#fff;border-color:var(--shd)}.bigtog button.on.mu{background:var(--mu);color:#fff;border-color:var(--mud)}
+</style>
+
+<style>
+/* town */
+.town{position:relative;border-radius:26px;overflow:hidden;background:var(--sky)}
+.town svg.tw{width:100%;height:auto;display:block}
+.bld{cursor:pointer;transition:transform .25s;transform-box:fill-box;transform-origin:center bottom}
+.bld:hover,.bld:focus{transform:scale(1.06);outline:none}.bld.on{animation:yay .6s}
+.bld .chk{opacity:0}.bld.seen .chk{opacity:1}
+.place{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:center;margin-top:14px;animation:pop .4s}
+.place .ill{border-radius:18px;background:var(--bg);padding:10px}.place .ill svg{width:100%;height:auto;display:block}
+.pv{display:grid;gap:8px}.pv>div{padding:10px 12px;border-radius:14px;display:flex;gap:10px;align-items:center;animation:pop .4s backwards}.pv .s{background:var(--shs)}.pv .m{background:var(--mus)}
+.pv b{display:block}.pv i{color:var(--mut);font-size:14px;font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:900;padding:2px 9px;border-radius:99px;color:#fff;background:var(--sh)}.tag.r{background:var(--mu)}
+@media(max-width:700px){.place{grid-template-columns:1fr}}
+.boards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.boards .zone{min-height:240px}
+.boards .zone .chip{background:#fffaf0;color:#1d2340;font-size:15px;transform:rotate(var(--r,0deg))}
+.boards .zone .chip .id{display:none;font-weight:600;color:#5a6080;font-style:italic}.boards .zone .chip.op .id{display:block}
+@media(max-width:700px){.boards{grid-template-columns:1fr}}
+/* video */
+.vids{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.player{border-radius:22px;overflow:hidden;background:#000;border-bottom:8px solid #000}.player video{width:100%;display:block;aspect-ratio:16/9}
+.vi{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:8px;width:100%;margin-bottom:8px}
+.vi img{width:110px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
+.vi b{display:block;font-family:"Baloo 2";font-size:18px;line-height:1.1}.vi small{color:var(--mut)}
+.vi.on{background:var(--navy);color:#fff;border-color:#000}.vi.on small{color:var(--sun)}
+.chk label{display:flex;gap:10px;align-items:center;min-height:42px;font-weight:800}
+.chk input{width:24px;height:24px;accent-color:var(--sh);flex:none}
+@media(max-width:780px){.vids{grid-template-columns:1fr}}
+/* dialog marks */
+mark{color:inherit;border-radius:5px;padding:0 3px}
+.ex-ask{background:color-mix(in srgb,var(--ask) 20%,transparent);box-shadow:inset 0 -3px var(--ask)}
+.ex-give{background:color-mix(in srgb,var(--sh) 20%,transparent);box-shadow:inset 0 -3px var(--sh)}
+.ex-obl{background:color-mix(in srgb,var(--obl) 20%,transparent);box-shadow:inset 0 -3px var(--obl)}
+.ex-pro{background:color-mix(in srgb,var(--mu) 20%,transparent);box-shadow:inset 0 -3px var(--mu)}
+.ex-res{background:color-mix(in srgb,var(--res) 20%,transparent);box-shadow:inset 0 -3px var(--res)}
+.plain mark{background:none;box-shadow:none}
+.kinds{display:grid;gap:8px}.kind{padding:10px 14px;border-radius:14px;font-weight:800;background:color-mix(in srgb,var(--kc) 14%,var(--card))}.kind b{display:block;font-size:13px;color:var(--kc)}
+.kbtn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-top:14px}
+.kbtn button{color:var(--kc);border-color:var(--kc)}
+/* doctor */
+.doc{font-family:"Baloo 2";font-size:clamp(26px,4.4vw,42px);font-weight:800;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+.doc button{font-family:inherit;font-size:inherit;padding:2px 12px;border-radius:14px;border-bottom-width:4px}
+.doc button.bad{background:var(--mu);color:#fff;border-color:var(--mud);text-decoration:line-through}
+.fixed{font-family:"Baloo 2";font-size:clamp(24px,4vw,38px);font-weight:800;color:var(--sh);text-align:center;animation:pop .5s}
+/* envelopes */
+.env{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.env button{min-height:170px;border-radius:22px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--navy);color:var(--sun);border-color:#000;font-size:26px;font-family:"Baloo 2";align-items:center}
+.env button.op{background:var(--card);color:var(--ink);border-color:var(--line);align-items:flex-start;font-family:Nunito;font-size:16px;animation:pop .4s}
+.env button.op b{font-family:"Baloo 2";font-size:22px;line-height:1.1}
+/* practice */
+.qq{font-family:"Baloo 2";font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2;margin:10px 0 14px}
+.opts{display:grid;gap:10px}.opts button{text-align:left;display:flex;gap:12px;align-items:center;font-size:18px}
+.opts button b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bg)}
+.opts button:disabled{opacity:1}.opts button:disabled:not(.ok):not(.bad){opacity:.5}.opts button.ok{background:var(--sh);border-color:var(--shd);color:#fff;animation:yay .6s}.opts button.bad{background:var(--mu);border-color:var(--mud);color:#fff}
+.why{margin-top:12px;padding:12px 16px;border-radius:16px;background:var(--bg);font-weight:800;animation:pop .3s}
+.qbar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0}.qbar i{display:block;height:100%;background:var(--sh);transition:width .4s}
+.fl{border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:12px 14px;background:var(--card);margin-bottom:10px}
+.fl p{font-weight:800;margin:0 0 8px}.fl u{text-decoration:none;display:inline-block;min-width:80px;border-bottom:3px dotted var(--mut);text-align:center;color:var(--obl)}
+.fl.ok{border-color:var(--sh);background:var(--shs)}.fl.ok .row{display:none}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+textarea{min-height:60px;resize:vertical}
+.agree{width:100%;border-collapse:collapse}.agree td,.agree th{padding:6px;text-align:left;vertical-align:top}.agree th{font-size:14px}
+.st{font-size:13px;font-weight:900;min-height:18px}
+.lvdone{text-align:center;padding:20px 0}.lvdone .stars{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.lvdone .stars svg{width:clamp(60px,12vw,90px);animation:drop .6s cubic-bezier(.3,1.6,.5,1) backwards}
+.lvdone .stars svg:nth-child(2){animation-delay:.25s;transform:translateY(-14px)}.lvdone .stars svg:nth-child(3){animation-delay:.5s}
+</style>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEY='shouldmust-game-v2';
+let S={got:{},inp:{},snd:true,last:0};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.got)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let T=[];const later=(f,ms)=>{const id=setTimeout(f,ms);T.push(id);return id};const clearT=()=>{T.forEach(clearTimeout);T=[]};
+
+/* ---------- sound & speech ---------- */
+let AC=null;
+function tone(seq){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t0=AC.currentTime+.01;
+  seq.forEach(([f,d,t,ty])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+t);g.gain.exponentialRampToValueAtTime(.16,t0+t+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+t+d);o.connect(g);g.connect(AC.destination);o.start(t0+t);o.stop(t0+t+d+.05)})}catch(e){}}
+const SFX={ok:()=>tone([[660,.12,0],[990,.2,.1]]),bad:()=>tone([[230,.22,0,'square'],[170,.25,.1,'square']]),pop:()=>tone([[520+Math.random()*200,.07,0]]),flip:()=>tone([[400,.05,0],[640,.06,.05]]),
+  win:()=>tone([[523,.15,0],[659,.15,.13],[784,.15,.26],[1046,.4,.39]]),spin:()=>tone(Array.from({length:18},(_,i)=>[760,.03,i*i*.009]))};
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;const v=speechSynthesis.getVoices().find(v=>/^en(-|_)US/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Suara tidak tersedia di perangkat ini')}}
+const SPK='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q3 4 0 8M19 5q6 7 0 14" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+const plain=s=>s.replace(/\[(?:ask|give|obl|pro|res)\|([^\]]+)\]/g,'$1');
+const spk=t=>`<button class="spk" data-say="${esc(plain(t))}" aria-label="Dengarkan: ${esc(plain(t))}">${SPK}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}},true);
+const sndBtn=$('#snd');const drawSnd=()=>{sndBtn.innerHTML=S.snd?SPK:'<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';sndBtn.setAttribute('aria-label',S.snd?'Matikan efek suara':'Nyalakan efek suara')};
+sndBtn.onclick=()=>{S.snd=!S.snd;save();drawSnd();SFX.pop()};drawSnd();
+
+/* ---------- Tilo mascot ---------- */
+const tilo=(arm=true)=>`<svg class="tilo" viewBox="0 0 120 150" aria-hidden="true"><line x1="60" y1="6" x2="60" y2="26" stroke="#1d2340" stroke-width="5"/><circle cx="60" cy="9" r="9" style="fill:var(--bulb,#ffc531)"><animate attributeName="r" values="9;11;9" dur="1.6s" repeatCount="indefinite"/></circle>
+<path d="M16 70q-16 10-8 28" stroke="#1d2340" stroke-width="9" fill="none" stroke-linecap="round"/>${arm?'<path class="arm" d="M104 66q16-12 10-32" stroke="#1d2340" stroke-width="9" fill="none" stroke-linecap="round"/>':'<path d="M104 70q16 10 8 28" stroke="#1d2340" stroke-width="9" fill="none" stroke-linecap="round"/>'}
+<rect x="14" y="24" width="92" height="80" rx="32" fill="#1d2340"/><rect x="25" y="35" width="70" height="54" rx="22" fill="#fff"/>
+<g class="eye"><circle cx="46" cy="58" r="7.5" fill="#1d2340"/><circle cx="48.5" cy="55" r="2.6" fill="#fff"/></g><g class="eye"><circle cx="74" cy="58" r="7.5" fill="#1d2340"/><circle cx="76.5" cy="55" r="2.6" fill="#fff"/></g>
+<path d="M50 72q10 9 20 0" stroke="#1d2340" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="34" cy="72" r="5" fill="#ff8f87" opacity=".7"/><circle cx="86" cy="72" r="5" fill="#ff8f87" opacity=".7"/>
+<rect x="32" y="102" width="56" height="30" rx="12" fill="#2c3a75"/><circle cx="46" cy="117" r="6" fill="#e2453d"/><circle cx="60" cy="117" r="6" fill="#ffc531"/><circle cx="74" cy="117" r="6" fill="#13a05f"/>
+<rect x="36" y="130" width="18" height="14" rx="6" fill="#1d2340"/><rect x="66" y="130" width="18" height="14" rx="6" fill="#1d2340"/></svg>`;
+$('#heroTilo').innerHTML=tilo();$('#guideTilo').innerHTML=tilo(false);
+const G=$('#guideTilo');
+function mood(c,cls){G.style.setProperty('--bulb',c);if(cls){G.classList.remove('yay','oops');void G.offsetWidth;G.classList.add(cls)}}
+
+/* ---------- stars, combo, toast ---------- */
+const GROUPS={warm:3,smash:5,build:3,advice:6,match:6,mdh:4,signs:8,sort:10,town:6,board:11,watch:3,dlg:3,kind:8,doc:7,sum:6,quiz:12,fill:8,sug:5,agree:1,rp:1};
+const MAX=Object.values(GROUPS).reduce((a,b)=>a+b,0);
+const cnt=g=>Object.keys(S.got).filter(k=>k.startsWith(g+':')).length;
+const got=(g,i)=>!!S.got[g+':'+i];
+const bump=el=>{el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')};
+function star(g,i){const k=g+':'+i;if(S.got[k])return;S.got[k]=1;save();$('#starN').textContent=Object.keys(S.got).length;bump($('#stars'));if(Object.keys(S.got).length===MAX){later(()=>{confetti();toast('Semua bintang terkumpul! Kamu juara should & must!')},500)}}
+let combo=0;
+function right(msg){combo++;SFX.ok();mood('#13a05f','yay');const c=$('#combo');c.classList.add('on');$('#comboN').textContent=combo;bump(c);if(combo%5===0){toast(`Combo ×${combo}! Luar biasa!`);burst(30)}else if(msg)toast(msg)}
+function wrong(msg){combo=0;SFX.bad();mood('#e2453d','oops');$('#combo').classList.remove('on');if(msg)toast(msg)}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- confetti ---------- */
+const fx=$('#fx'),cx=fx.getContext('2d');let P=[],raf=0;
+function burst(n=140){if(RM)return;fx.width=innerWidth;fx.height=innerHeight;const cs=['#ffc531','#13a05f','#e2453d','#2563c9','#7a4bd6'];
+  for(let i=0;i<n;i++)P.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*16,vy:Math.random()*-13-4,r:Math.random()*7+4,c:cs[Math.random()*5|0],a:Math.random()*6,l:120});
+  if(!raf)raf=requestAnimationFrame(loop)}
+function loop(){cx.clearRect(0,0,fx.width,fx.height);P=P.filter(p=>p.l-->0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.38;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});raf=P.length?requestAnimationFrame(loop):0}
+const confetti=()=>{burst(160);SFX.win()};
+
+/* ---------- drag & drop (drag or tap-tap) ---------- */
+function dnd(root,onDrop){let sel=null;
+  const zoneAt=(x,y)=>{const el=document.elementFromPoint(x,y),z=el&&el.closest('.zone,.slot');return z&&root.contains(z)?z:null};
+  root.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c||!root.contains(c)||c.closest('.zone,.slot')||e.button>0)return;
+    const r=c.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;let moved=false,g=null;
+    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>7){moved=true;g=c.cloneNode(true);g.classList.add('ghost');g.classList.remove('sel');g.style.width=r.width+'px';document.body.appendChild(g);c.classList.add('lift');SFX.pop()}
+      if(moved){ev.preventDefault();g.style.left=ev.clientX-ox+'px';g.style.top=ev.clientY-oy+'px';const z=zoneAt(ev.clientX,ev.clientY);$$('.zone,.slot',root).forEach(q=>q.classList.toggle('hover',q===z))}};
+    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);c.classList.remove('lift');$$('.zone,.slot',root).forEach(q=>q.classList.remove('hover'));
+      if(moved){g.remove();const z=zoneAt(ev.clientX,ev.clientY);if(z)onDrop(c,z)}else{if(sel===c){c.classList.remove('sel');sel=null}else{sel&&sel.classList.remove('sel');sel=c;c.classList.add('sel');SFX.pop()}}};
+    addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+  root.addEventListener('keydown',e=>{const c=e.target.closest('.chip');if(c&&(e.key==='Enter'||e.key===' ')&&!c.closest('.zone,.slot')){e.preventDefault();sel&&sel.classList.remove('sel');sel=c;c.classList.add('sel')}});
+  root.addEventListener('click',e=>{const z=e.target.closest('.zone,.slot');if(z&&sel&&root.contains(z)){const c=sel;sel.classList.remove('sel');sel=null;onDrop(c,z)}})}
+
+/* ---------- chat ---------- */
+const mk=s=>esc(s).replace(/\[(ask|give|obl|pro|res)\|([^\]]+)\]/g,'<mark class="ex-$1">$2</mark>');
+const chatHTML=L=>L.map(([w,e,i])=>`<div class="bub ${w===L[0][0]?'':'r'}"><div class="tx"><span class="who">${esc(w)}</span>${mk(e)}<span class="id">${esc(i)}</span></div>${spk(e)}</div>`).join('')+'<div class="typing"><i></i><i></i><i></i></div>';
+function playChat(box){clearT();const bs=$$('.bub',box),ty=$('.typing',box);if(RM){bs.forEach(b=>b.classList.add('show'));return}
+  bs.forEach(b=>b.classList.remove('show'));let d=200;
+  bs.forEach(b=>{later(()=>{b.before(ty);ty.classList.toggle('r',b.classList.contains('r'));ty.classList.add('on')},d);d+=650;later(()=>{ty.classList.remove('on');b.classList.add('show');SFX.pop()},d);d+=450+b.textContent.length*16})}
+
+/* ---------- shared data ---------- */
+const PSV={
+lib:()=>{let b='';const cs=['#e2453d','#2563c9','#13a05f','#ffc531','#7a4bd6','#f08c3a'];for(let r=0;r<3;r++)for(let k=0;k<9;k++){const h=18+((k*7+r*3)%9);b+=`<rect x="${40+k*13}" y="${48+r*30-h}" width="10" height="${h}" rx="2" fill="${cs[(k+r)%6]}"/>`}return`<rect width="200" height="140" rx="12" fill="#f6e7c8"/><rect x="30" y="14" width="140" height="118" rx="6" fill="#8a5a33"/><rect x="36" y="20" width="128" height="106" fill="#5c3a20"/>${b}<rect x="36" y="48" width="128" height="4" fill="#8a5a33"/><rect x="36" y="78" width="128" height="4" fill="#8a5a33"/><rect x="36" y="108" width="128" height="4" fill="#8a5a33"/>`},
+lab:()=>`<rect width="200" height="140" rx="12" fill="#e4f1fb"/><rect x="10" y="104" width="180" height="12" fill="#7a8199"/><path d="M84 30h24v26l26 48H58l26-48z" fill="#fff" stroke="#1d2340" stroke-width="4"/><path d="M66 90h60l8 14H58z" fill="#35d389"/><circle cx="92" cy="80" r="4" fill="#35d389"><animate attributeName="cy" values="86;60;86" dur="2s" repeatCount="indefinite"/></circle><rect x="146" y="52" width="12" height="52" rx="6" fill="#fff" stroke="#1d2340" stroke-width="3"/><rect x="148" y="78" width="8" height="24" rx="4" fill="#e2453d"/><rect x="164" y="60" width="12" height="44" rx="6" fill="#fff" stroke="#1d2340" stroke-width="3"/><rect x="166" y="80" width="8" height="22" rx="4" fill="#2563c9"/><rect x="24" y="62" width="30" height="42" rx="4" fill="#fff" stroke="#1d2340" stroke-width="3"/><path d="M28 72h22M28 80h22M28 88h14" stroke="#7a8199" stroke-width="3"/>`,
+mos:()=>`<rect width="200" height="140" rx="12" fill="#cfe6ff"/><rect y="120" width="200" height="20" fill="#9fd3a8"/><rect x="46" y="70" width="104" height="52" fill="#fff"/><path d="M56 72a42 38 0 0 1 84 0z" fill="#13a05f"/><path d="M98 22v12" stroke="#ffc531" stroke-width="3"/><path d="M98 16a5 5 0 1 0 4 7 4 4 0 1 1-4-7z" fill="#ffc531"/><path d="M86 122v-22a12 12 0 0 1 24 0v22z" fill="#8a5a33"/><rect x="160" y="34" width="16" height="88" fill="#fff"/><path d="M156 36l12-20 12 20z" fill="#13a05f"/><rect x="58" y="86" width="14" height="18" rx="7" fill="#9cc1ff"/><rect x="124" y="86" width="14" height="18" rx="7" fill="#9cc1ff"/>`,
+road:()=>`<rect width="200" height="140" rx="12" fill="#cfe6ff"/><rect y="84" width="200" height="12" fill="#c9c3b5"/><rect y="96" width="200" height="44" fill="#5b6178"/>${[0,1,2,3,4,5].map(i=>`<rect x="${60+i*14}" y="100" width="8" height="36" fill="#fff"/>`).join('')}<rect x="28" y="30" width="6" height="56" fill="#1d2340"/><rect x="20" y="10" width="22" height="46" rx="5" fill="#1d2340"/><circle cx="31" cy="20" r="6" fill="#ff4b42"><animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="31" cy="33" r="6" fill="#5b4a1a"/><circle cx="31" cy="46" r="6" fill="#1d4a33"/><rect x="140" y="58" width="44" height="20" rx="8" fill="#e2453d"/><circle cx="150" cy="80" r="7" fill="#1d2340"/><circle cx="174" cy="80" r="7" fill="#1d2340"/><rect x="150" y="50" width="22" height="12" rx="5" fill="#9cc1ff"/>`,
+hos:()=>`<rect width="200" height="140" rx="12" fill="#e4f1fb"/><rect y="124" width="200" height="16" fill="#9fd3a8"/><rect x="40" y="34" width="120" height="92" fill="#fff" stroke="#c9d3e6" stroke-width="3"/><rect x="88" y="10" width="24" height="30" rx="4" fill="#fff" stroke="#c9d3e6" stroke-width="3"/><path d="M100 14v22M89 25h22" stroke="#e2453d" stroke-width="7"/>${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${52+c*26}" y="${46+r*22}" width="16" height="12" rx="2" fill="#9cc1ff"/>`).join('')).join('')}<rect x="86" y="104" width="28" height="22" fill="#2563c9"/>`,
+home:()=>`<rect width="200" height="140" rx="12" fill="#fff1cf"/><rect y="120" width="200" height="20" fill="#9fd3a8"/><path d="M40 66l60-46 60 46z" fill="#e2453d"/><rect x="52" y="64" width="96" height="58" fill="#fff"/><rect x="88" y="88" width="24" height="34" fill="#8a5a33"/><rect x="60" y="76" width="20" height="18" fill="#9cc1ff"/><rect x="120" y="76" width="20" height="18" fill="#9cc1ff"/><rect x="172" y="84" width="8" height="38" fill="#8a5a33"/><circle cx="176" cy="74" r="18" fill="#13a05f"/>`};
+
+/* ---------- activity builders ---------- */
+const st=(say,html,mount)=>({say,html,mount});
+const formula=(data,re,cls)=>st(null,`<div class="panel"><div class="tabs"></div><div class="fbox"></div></div>`,el=>{
+  const tabs=$('.tabs',el),box=$('.fbox',el);tabs.innerHTML=data.map(d=>`<button>${esc(d[0])}</button>`).join('');
+  const draw=k=>{$$('button',tabs).forEach((b,j)=>b.classList.toggle('on',j===k));const[,toks,ex,id]=data[k];SFX.pop();
+    box.innerHTML=`<div class="formula">${toks.map((t,j)=>`<span class="${re.test(t)?cls:''}" style="animation-delay:${j*.12}s">${esc(t)}</span>`).join('')}</div><div class="ex">${esc(ex)} ${spk(ex)}</div><div class="exi">${esc(id)}</div>`};
+  $$('button',tabs).forEach((b,j)=>b.onclick=()=>draw(j));draw(0)});
+const flips=(cards)=>`<div class="flips">${cards.map(([f,fs,b,bs,bi])=>`<button class="flip"><div class="in"><div class="f"><small>${fs||''}</small><b>${esc(f)}</b></div><div class="b"><b style="font-family:'Baloo 2';font-size:22px;color:var(--sun)">${esc(b)}</b><span>${esc(bs||'')}</span>${bi?`<i>${esc(bi)}</i>`:''}</div></div></button>`).join('')}</div>`;
+document.addEventListener('click',e=>{const f=e.target.closest('.flip');if(f){f.classList.toggle('on');SFX.flip()}});
+function sortGame(el,items,zones,g,after){ // items [text, zoneKey, extra]
+  const tray=$('.tray',el);const order=shuffle(items.map((_,i)=>i));
+  tray.innerHTML=order.filter(i=>!got(g,i)).map(i=>`<button class="chip" data-i="${i}">${esc(items[i][0])}</button>`).join('');
+  items.forEach((it,i)=>{if(got(g,i))$(`.zone[data-z="${it[1]}"]`,el).insertAdjacentHTML('beforeend',after(i,it))});
+  dnd(el,(c,z)=>{const i=+c.dataset.i;if(items[i][1]===z.dataset.z){c.remove();z.insertAdjacentHTML('beforeend',after(i,items[i]));right();star(g,i);if(!$('.chip',tray)){later(()=>{say('Semua sudah di tempat yang benar. Keren!');burst(60)},300)}}else{wrong('Belum tepat, coba kotak yang lain.');z.classList.remove('no');void z.offsetWidth;z.classList.add('no')}})}
+
+/* ---------- level 1: warm up ---------- */
+const WARM=[['Raka','I have a bad cold and a headache. [ask|What should I do?]','Aku flu berat dan sakit kepala. Apa yang sebaiknya aku lakukan?'],['Mila',"[give|You should drink a lot of water and get some rest.] [give|You shouldn't play games until late at night.]",'Kamu sebaiknya minum banyak air dan istirahat. Sebaiknya kamu tidak main game sampai larut malam.'],['Raka','But I have a math test tomorrow.','Tapi besok aku ada ulangan matematika.'],['Mila',"[obl|You must tell Mr. Hadi if you can't come.] That's the school rule.",'Kamu harus memberi tahu Pak Hadi kalau kamu tidak bisa datang. Itu aturan sekolah.'],['Raka',"[res|You're right. Thanks for your advice.]",'Kamu benar. Terima kasih atas saranmu.']];
+const chatStep=(say,L,g,k)=>st(say,`<div class="panel"><div class="chat"></div><div class="row" style="margin-top:14px"><button class="n play">▶ Putar lagi</button><button class="trb">Terjemahan</button><button class="hib">Sembunyikan warna</button></div></div>`,el=>{
+  const box=$('.chat',el);box.innerHTML=chatHTML(L);playChat(box);if(g)star(g,k);
+  $('.play',el).onclick=()=>playChat(box);$('.trb',el).onclick=()=>box.parentNode.classList.toggle('tr');
+  $('.hib',el).onclick=e=>{const p=box.classList.toggle('plain');e.target.textContent=p?'Tampilkan warna':'Sembunyikan warna'}});
+const WCL=[["You should drink a lot of water and get some rest.",'s'],["You shouldn't play games until late at night.",'s'],["You must tell Mr. Hadi if you can't come.",'m']];
+const zoneHTML=(z,c,title,sub)=>`<div class="zone" data-z="${z}" style="--zc:${c}"><h3>${title}</h3><small style="font-weight:800;color:var(--mut)">${sub}</small></div>`;
+const L1=[chatStep('Raka sedang sakit. Simak percakapannya! Warna menandai jenis ungkapan. Ketuk ikon speaker untuk mendengar pengucapannya.',WARM),
+ st('Seret kalimat Mila ke kotak yang tepat. Bisa juga: ketuk kalimatnya, lalu ketuk kotaknya.',`<div class="tray"></div><div class="cols" style="margin-top:14px">${zoneHTML('s','var(--sh)','Saran','should / shouldn\'t')}${zoneHTML('m','var(--mu)','Aturan','must')}</div>`,
+  el=>sortGame(el,WCL,0,'warm',(i,it)=>`<div class="chip ${it[1]}">${esc(it[0])}</div>`)),
+ st('Diskusikan dengan temanmu, lalu ketuk kartu untuk mengecek jawabannya.',flips([["What is Raka's problem?",'Pertanyaan 1','Raka is sick.','He has a bad cold and a headache, and he has a math test tomorrow.'],['What does Mila suggest?','Pertanyaan 2','Drink water and rest.',"She suggests drinking a lot of water, getting some rest, and not playing games late at night."],['Which one is a suggestion, and which one is a rule?','Pertanyaan 3','Should = saran, must = aturan',"\"You should…\" and \"You shouldn't…\" are suggestions. \"You must tell Mr. Hadi…\" is a school rule."]]))];
+
+/* ---------- level 2: should ---------- */
+const SHF=[['Positive (+)',['S','should','V1'],'You should study harder.','Kamu sebaiknya belajar lebih giat.'],['Negative (–)',['S',"should not / shouldn't",'V1'],"You shouldn't eat too much candy.",'Kamu sebaiknya tidak makan terlalu banyak permen.'],['Question (?)',['Should','S','V1','?'],'Should I bring my laptop?','Apakah saya sebaiknya membawa laptop?'],['Short answer',['Yes, S + should.',"No, S + shouldn't."],"Yes, you should. No, you shouldn't.",'Ya, sebaiknya. / Tidak, sebaiknya jangan.'],['WH-question',['WH','should','S','V1','?'],'What should I do?','Apa yang sebaiknya saya lakukan?']];
+const SMASH=[[['should go',1],['should goes',0],['should to go',0]],[['He should study.',1],['He shoulds study.',0],['He should studies.',0]],[['Should I bring a pen?',1],['Do I should bring a pen?',0]]];
+const BS=[['I','Saya'],['You','Kamu'],['He','Dia'],['She','Dia'],['We','Kami'],['They','Mereka'],['Students','Para siswa']];
+const BM=[['should','sebaiknya','#35d389',45,'Saran'],["shouldn't",'sebaiknya tidak','#35d389',45,'Saran: sebaiknya jangan'],['must','harus','#ff6b63',96,'Kewajiban / aturan'],["mustn't",'dilarang','#ff6b63',96,'Larangan']];
+const BV=[['drink more water','minum lebih banyak air'],['sleep early','tidur lebih awal'],['wear a helmet','memakai helm'],['cheat in the exam','menyontek saat ujian'],['litter in the classroom','membuang sampah di kelas'],['greet the teacher politely','menyapa guru dengan sopan'],['play games all night','main game semalaman'],['come before 7.00','datang sebelum pukul 07.00']];
+const L2=[{...formula(SHF,/should/i,'k'),say:'Should dipakai untuk memberi saran atau nasihat. Ketuk setiap bentuk rumus dan dengarkan contohnya.'},
+ st('Pecahkan kalimat yang SALAH! Ketuk semuanya sampai hanya kalimat yang benar tersisa.',`<div class="panel smash">${SMASH.map((r,ri)=>`<div class="row" data-r="${ri}">${shuffle(r.map((x,i)=>[x,i])).map(([x,i])=>`<button data-ok="${x[1]}" data-k="${ri}-${i}">${esc(x[0])}</button>`).join('')}</div>`).join('')}
+  <div class="cols" style="margin-top:8px"><div class="why">Should sama untuk semua subjek: I should, you should, he should, they should.</div><div class="why">Setelah should selalu V1: tanpa <b>to</b> dan tanpa <b>-s</b>.</div></div></div>`,el=>{let n=0;
+  $$('.row button',el).forEach(b=>{if(b.dataset.ok==='0'&&got('smash',b.dataset.k)){b.remove()}});
+  el.onclick=e=>{const b=e.target.closest('.row button');if(!b||b.classList.contains('good'))return;
+   if(b.dataset.ok==='1'){wrong('Kalimat itu sudah benar. Jangan dipecahkan!');return}
+   b.classList.add('boom');right();star('smash',b.dataset.k);const row=b.parentNode;later(()=>{b.remove();if(!$('[data-ok="0"]',row)){$('[data-ok="1"]',row).classList.add('good')}},480)};
+  $$('.row',el).forEach(r=>{if(!$('[data-ok="0"]',r))$('[data-ok="1"]',r).classList.add('good')})}),
+ st('Pabrik kalimat! Seret kata ke tiga kotak: subjek, modal, dan kegiatan. Lihat arti dan kekuatannya.',`<div class="cols"><div class="panel"><div class="lab">Subjek</div><div class="row">${BS.map((s,i)=>`<button class="chip s" data-k="s" data-i="${i}">${s[0]}</button>`).join('')}</div>
+  <div class="lab">Modal</div><div class="row">${BM.map((s,i)=>`<button class="chip ${i<2?'s':'m'}" data-k="m" data-i="${i}">${s[0]}</button>`).join('')}</div>
+  <div class="lab">Kegiatan (V1)</div><div class="row">${BV.map((s,i)=>`<button class="chip v" data-k="v" data-i="${i}">${s[0]}</button>`).join('')}</div></div>
+  <div><div class="slots"><div class="slot" data-z="s" style="--zc:var(--sh)"><small>SUBJEK</small></div><div class="slot" data-z="m" style="--zc:var(--sun)"><small>MODAL</small></div><div class="slot" data-z="v" style="--zc:var(--obl)"><small>KEGIATAN</small></div></div>
+  <label class="toggle"><input type="checkbox" class="q"> Jadikan kalimat tanya</label>
+  <div class="out" style="margin-top:10px"><div class="s"></div><div class="t"></div><div class="meter"><i></i></div><div class="row" style="justify-content:space-between;margin-top:8px;font-weight:900;font-size:14px"><span class="ty"></span><span class="nt"></span></div></div></div></div>`,el=>{
+  const B={s:-1,m:-1,v:-1,q:false},seen=new Set();
+  const draw=()=>{if(B.q&&(B.m===1||B.m===3)){B.m--;fillSlot('m')}
+   if(B.s<0||B.m<0||B.v<0){$('.out .s',el).textContent='Isi ketiga kotak…';$('.out .t',el).textContent='';$('.meter i',el).style.width='0';$('.ty',el).textContent='';$('.nt',el).textContent='';return}
+   const[sE,sI]=BS[B.s],[mE,mI,c,w,type]=BM[B.m],[vE,vI]=BV[B.v];let toks,tr;
+   if(B.q){toks=[[mE[0].toUpperCase()+mE.slice(1),'mod'],[sE==='I'?'I':sE.toLowerCase(),''],[vE+'?','']];tr=`Apakah ${sI.toLowerCase()} ${mI} ${vI}?`}else{toks=[[sE,''],[mE,'mod'],[vE+'.','']];tr=`${sI} ${mI} ${vI}.`}
+   const txt=toks.map(t=>t[0]).join(' ');$('.out .s',el).innerHTML=toks.map(t=>`<span class="${t[1]}">${esc(t[0])}</span>`).join(' ')+' '+spk(txt);$('.out .t',el).textContent=tr;
+   const m=$('.meter i',el);m.style.width=w+'%';m.style.background=c;mood(c,'yay');SFX.ok();
+   $('.ty',el).textContent=(B.q?'Kalimat tanya · ':'')+type+' · '+(w>50?'sangat kuat':'lembut');const v1=vE.split(' ')[0];
+   $('.nt',el).textContent=(sE==='He'||sE==='She')?`${mE.replace("n't",'')} + ${v1}, bukan ${v1==='come'?'comes':v1+'s'}`:'Modal + V1';
+   const k=[B.s,B.m,B.v,B.q].join();if(!seen.has(k)){seen.add(k);if(seen.size<=3)star('build',seen.size-1)}};
+  const fillSlot=z=>{const sl=$(`.slot[data-z="${z}"]`,el),arr={s:BS,m:BM,v:BV}[z];$$('.chip',sl).forEach(x=>x.remove());if(B[z]>=0)sl.insertAdjacentHTML('beforeend',`<div class="chip ${z==='m'?(B.m<2?'s':'m'):z}">${esc(arr[B[z]][0])}</div>`)};
+  dnd(el,(c,z)=>{if(c.dataset.k!==z.dataset.z){wrong(`Kotak itu untuk ${({s:'subjek',m:'modal',v:'kegiatan'})[z.dataset.z]}.`);return}
+   B[z.dataset.z]=+c.dataset.i;if(B.q&&z.dataset.z==='m'&&(B.m===1||B.m===3)){toast('Kalimat tanya memakai should / must positif');B.m--}fillSlot(z.dataset.z);draw()});
+  $('.q',el).onchange=e=>{B.q=e.target.checked;draw()};draw()})];
+
+/* ---------- level 3: suggestions ---------- */
+const ASKX=['What should I do?','Should I …?','Do you have any suggestions?','What do you suggest?','Can you give me some advice?','What would you do if you were me?'];
+const GIVEX=['You should + V1','I think you should + V1',"You'd better (had better) + V1","Why don't you + V1 …?",'How about / What about + V-ing …?','If I were you, I would + V1'];
+const ACC=["That's a good idea.","OK, I will. Thanks.","Thanks for your advice.","You're right. I'll try it."],DEC=["That's a good idea, but I'm too busy.","I don't think so, because I have no time.","Thanks, but I'd rather stay home.","I'm afraid I can't, because I'm busy."];
+const PROBS=[['Ngantuk','I often feel sleepy in class.','Saya sering mengantuk di kelas.','go to bed earlier','going to bed earlier','#7a4bd6'],['English','I want to improve my English.','Saya ingin meningkatkan bahasa Inggris saya.','watch English videos with subtitles','watching English videos with subtitles','#2563c9'],['Sepeda','My bike is broken.','Sepeda saya rusak.','take it to the repair shop','taking it to the repair shop','#0fa3a3'],['Lupa PR','I forgot my homework.','Saya lupa membawa PR.','tell the teacher honestly','telling the teacher honestly','#13a05f'],['Sakit gigi','I have a toothache.','Gigi saya sakit.','go to the dentist','going to the dentist','#f08c1f'],['Ujian','I\'m nervous about the exam.','Saya gugup menghadapi ujian.','make a study schedule','making a study schedule','#e2453d']];
+const PATS=[['You should + V1',p=>`<em>You should</em> ${p[3]}.`],['I think you should + V1',p=>`<em>I think you should</em> ${p[3]}.`],["You'd better + V1",p=>`<em>You'd better</em> ${p[3]}.`],["Why don't you + V1 …?",p=>`<em>Why don't you</em> ${p[3]}?`],['How about + V-ing …?',p=>`<em>How about</em> ${p[4]}?`],['If I were you, I would + V1',p=>`<em>If I were you, I would</em> ${p[3]}.`]];
+const ASKS=['What should I do?','Do you have any suggestions?','What do you suggest?','Can you give me some advice?','What would you do if you were me?','What should I do?'];
+const wheelSVG=()=>{let s='';PROBS.forEach((p,i)=>{const a0=(i*60-90)*Math.PI/180,a1=((i+1)*60-90)*Math.PI/180,x0=150+140*Math.cos(a0),y0=150+140*Math.sin(a0),x1=150+140*Math.cos(a1),y1=150+140*Math.sin(a1);
+  s+=`<path d="M150 150L${x0.toFixed(1)} ${y0.toFixed(1)}A140 140 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${p[5]}" stroke="#fff" stroke-width="4"/><g transform="rotate(${i*60+30} 150 150)"><text x="150" y="62" text-anchor="middle" font-family="Baloo 2,Nunito" font-weight="800" font-size="21" fill="#fff">${p[0]}</text><circle cx="150" cy="86" r="7" fill="#ffffff88"/></g>`});
+  return `<svg class="w" viewBox="0 0 300 300"><circle cx="150" cy="150" r="148" fill="#1d2340"/>${s}${Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return`<circle cx="${(150+144*Math.sin(a)).toFixed(1)}" cy="${(150-144*Math.cos(a)).toFixed(1)}" r="4" fill="#ffc531"/>`}).join('')}</svg>`};
+const PAIRS=[["How about","+ V-ing …?"],["Why don't you","+ V1 …?"],["You'd better","+ V1"],["If I were you,","I would + V1"],["Do you have any","suggestions?"],["Thanks for","your advice."]];
+const L3=[st('Ini bank ungkapan untuk meminta, memberi, dan menanggapi saran. Ketuk speaker untuk mendengarkan, lalu tirukan!',`<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+  <div class="panel"><h3 style="color:var(--ask)">Meminta saran</h3>${ASKX.map(x=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)"><b>${esc(x)}</b>${spk(x)}</div>`).join('')}</div>
+  <div class="panel"><h3 style="color:var(--sh)">Memberi saran</h3>${GIVEX.map(x=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)"><b>${esc(x)}</b>${spk(x.replace(/\+.*$/,'…').replace(/\(.*\)/,''))}</div>`).join('')}</div>
+  <div class="panel"><h3 style="color:var(--res)">Menanggapi saran</h3><div class="lab">Menerima</div>${ACC.map(x=>`<div class="row" style="justify-content:space-between;padding:4px 0"><b>${esc(x)}</b>${spk(x)}</div>`).join('')}<div class="lab">Menolak dengan sopan</div>${["That's a good idea, but …","I don't think so, because …","Thanks, but I'd rather …","I'm afraid I can't, because …"].map(x=>`<div class="row" style="justify-content:space-between;padding:4px 0"><b>${esc(x)}</b>${spk(x)}</div>`).join('')}</div></div>`),
+ st('Putar roda masalah! Temanmu akan memberi saran. Tekan “Ganti ungkapan” untuk 6 cara berbeda, lalu tanggapi sarannya.',`<div class="wheelbox"><div class="wheel"><svg class="ptr" viewBox="0 0 34 40"><path d="M2 2h30L17 38z" fill="#ffc531" stroke="#1d2340" stroke-width="3"/></svg>${wheelSVG()}<button class="spin y">PUTAR</button></div><div class="panel advice"><div class="bub" style="opacity:1;transform:none;align-self:center;text-align:center"><div class="tx"><b>Putar rodanya dulu!</b><br><span style="color:var(--mut)">Masalah apa yang akan muncul?</span></div></div></div></div>`,el=>{
+  let rot=0,P={p:-1,k:0,r:''},busy=false;const w=$('svg.w',el),box=$('.advice',el);
+  const drawP=()=>{const p=PROBS[P.p],pat=PATS[P.k],ans=pat[1](p);
+   box.innerHTML=`<div class="bub q"><div class="tx"><span class="who">Kamu</span>${esc(p[1])} ${esc(ASKS[P.p])}<span style="display:block;font-size:14px;color:var(--mut)">${esc(p[2])}</span></div>${spk(p[1]+' '+ASKS[P.p])}</div>
+   <div class="bub a"><div class="tx"><span class="who">Teman</span>${ans}</div>${spk(ans.replace(/<[^>]+>/g,''))}</div>
+   <div class="row" style="justify-content:space-between"><span class="pat">${esc(pat[0])}</span><button class="g nx">Ganti ungkapan ${P.k+1}/6</button></div>
+   ${P.r?`<div class="bub re"><div class="tx"><span class="who">Kamu menanggapi</span>${esc(P.r)}</div></div>`:''}
+   <div><div class="lab">Tanggapi sarannya</div><div class="row resp">${ACC.map(a=>`<button class="acc">${esc(a)}</button>`).join('')}${DEC.map(a=>`<button class="dec">${esc(a)}</button>`).join('')}</div></div>`;
+   $('.nx',box).onclick=()=>{P.k=(P.k+1)%6;P.r='';SFX.pop();drawP()};$$('.resp button',box).forEach(b=>b.onclick=()=>{P.r=b.textContent;SFX.ok();drawP()})};
+  $('.spin',el).onclick=()=>{if(busy)return;busy=true;const i=Math.random()*6|0;const target=(360-(i*60+30))%360;rot+=1800+((target-rot%360)+360)%360;w.style.transform=`rotate(${rot}deg)`;SFX.spin();
+   later(()=>{busy=false;P={p:i,k:0,r:''};drawP();star('advice',i);right(`Masalah: ${PROBS[i][0]}`)},RM?50:3300)}}),
+ st('Permainan memori! Balik dua kartu dan cocokkan pasangan ungkapan yang benar.',`<div class="panel"><div class="row" style="justify-content:space-between;margin-bottom:12px"><b class="mv">Langkah: 0</b><button class="rs">Acak ulang</button></div><div class="mem"></div></div>`,el=>{
+  const grid=$('.mem',el);let open=[],lock=false,moves=0,found=0;
+  const deal=()=>{open=[];lock=false;moves=0;found=0;$('.mv',el).textContent='Langkah: 0';const cards=shuffle(PAIRS.flatMap((p,i)=>[[p[0],i],[p[1],i]]));
+   grid.innerHTML=cards.map(([t,i])=>`<button class="mc" data-p="${i}" aria-label="Kartu tertutup"><div class="in"><div class="f">?</div><div class="b">${esc(t)}</div></div></button>`).join('')};
+  grid.onclick=e=>{const c=e.target.closest('.mc');if(!c||lock||c.classList.contains('on')||c.classList.contains('ok'))return;c.classList.add('on');SFX.flip();open.push(c);
+   if(open.length===2){moves++;$('.mv',el).textContent='Langkah: '+moves;const[a,b]=open;open=[];
+    if(a.dataset.p===b.dataset.p){a.classList.add('ok');b.classList.add('ok');right(PAIRS[a.dataset.p].join(' '));star('match',a.dataset.p);found++;if(found===6)later(()=>{confetti();say(`Semua pasangan ketemu dalam ${moves} langkah!`)},500)}
+    else{lock=true;later(()=>{a.classList.remove('on');b.classList.remove('on');lock=false;SFX.bad()},900)}}};
+  $('.rs',el).onclick=deal;deal()})];
+
+/* ---------- level 4: must ---------- */
+const MUF=[['Positive (+)',['S','must','V1'],'Students must wear the school uniform.','Siswa harus memakai seragam sekolah.'],['Negative (–)',['S',"must not / mustn't",'V1'],"You mustn't cheat in the exam.",'Kamu tidak boleh menyontek saat ujian.'],['Question (?)',['Must','S','V1','?'],'Must we come at 6.45?','Apakah kami harus datang pukul 06.45?'],['Short answer',['Yes, S + must.',"No, S + don't have to."],"Yes, you must. No, you don't have to.",'Ya, harus. / Tidak, tidak harus.']];
+const FL=[['must + V1','Harus','Perlu dilakukan; sering berupa aturan atau pendapat kuat pembicara.','You must wear a helmet when you ride a motorbike.'],['have to / has to + V1','Harus (karena aturan/keadaan)','Perlu karena aturan atau situasi.','I have to wake up early because school starts at 7.'],["mustn't + V1",'Dilarang, tidak boleh','TIDAK diizinkan.',"You mustn't litter in the classroom."],["don't / doesn't have to + V1",'Tidak perlu, tidak wajib','TIDAK harus dilakukan.',"Tomorrow is a holiday. We don't have to wear uniforms."]];
+const MDH=[["Tomorrow is a holiday. We ___ wear uniforms.","don't have to","Besok libur, jadi tidak perlu memakai seragam."],["You ___ litter in the classroom.","mustn't","Membuang sampah di kelas itu dilarang."],["It's Sunday. I ___ wake up early.","don't have to","Hari Minggu tidak wajib bangun pagi."],["You ___ use your phone during the test.","mustn't","Memakai ponsel saat ujian itu dilarang."]];
+const NO=i=>`<circle cx="50" cy="50" r="44" fill="#fff" stroke="#e2453d" stroke-width="9"/>${i}<line x1="20" y1="20" x2="80" y2="80" stroke="#e2453d" stroke-width="9"/>`,DO=i=>`<circle cx="50" cy="50" r="46" fill="#2563c9"/>${i}`;
+const SIGNS=[[NO('<rect x="22" y="52" width="44" height="10" fill="#1d2340"/><rect x="66" y="52" width="10" height="10" fill="#f08c3a"/><path d="M72 46q-6-8 0-14t0-14" stroke="#7a8199" stroke-width="3" fill="none"/>'),'You ___ smoke here.',"mustn't",'Dilarang merokok di sini.'],
+ [DO('<path d="M24 62a26 26 0 0 1 52 0v6H24z" fill="#fff"/><rect x="50" y="54" width="26" height="8" rx="3" fill="#9cc1ff"/><path d="M30 68v8h12" stroke="#fff" stroke-width="4" fill="none"/>'),'You ___ wear a helmet.','must','Wajib memakai helm.'],
+ [DO('<path d="M22 62h30l12-14 10 5v19H22z" fill="#fff"/><path d="M50 26v16M42 34l8 8 8-8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'),'Visitors ___ take off their shoes.','must','Pengunjung wajib melepas alas kaki.'],
+ [NO('<path d="M26 42h12l14-12v40L38 58H26z" fill="#1d2340"/><path d="M60 40q8 10 0 20M67 33q15 17 0 34" stroke="#1d2340" stroke-width="4" fill="none"/>'),'You ___ make noise in the library.',"mustn't",'Dilarang membuat kegaduhan di perpustakaan.'],
+ [NO('<circle cx="40" cy="66" r="8" fill="#7a8199"/><rect x="56" y="46" width="10" height="26" rx="3" fill="#2a9d8f" transform="rotate(20 61 59)"/><path d="M26 76h48" stroke="#1d2340" stroke-width="3"/>'),'You ___ litter here.',"mustn't",'Dilarang membuang sampah sembarangan.'],
+ ['<rect x="30" y="6" width="40" height="88" rx="10" fill="#1d2340"/><circle cx="50" cy="26" r="11" fill="#ff4b42"><animate attributeName="opacity" values="1;.35;1" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="50" cy="50" r="11" fill="#5b4a1a"/><circle cx="50" cy="74" r="11" fill="#1d4a33"/>','You ___ stop at a red light.','must','Wajib berhenti saat lampu merah.'],
+ [NO('<circle cx="40" cy="40" r="7" fill="#1d2340"/><path d="M46 46l14 6" stroke="#1d2340" stroke-width="5" stroke-linecap="round"/><path d="M18 60q8-8 16 0t16 0 16 0 16 0M18 72q8-8 16 0t16 0 16 0 16 0" stroke="#2563c9" stroke-width="5" fill="none"/>'),'You ___ swim here.',"mustn't",'Dilarang berenang di sini.'],
+ [DO('<rect x="26" y="40" width="48" height="26" rx="11" fill="#fff"/><path d="M26 46q-10 2-8 10M74 46q10 2 8 10" stroke="#fff" stroke-width="3" fill="none"/><path d="M34 50h32M34 57h32" stroke="#9cc1ff" stroke-width="2.5"/>'),'Visitors ___ wear masks.','must','Pengunjung wajib memakai masker.']];
+const L4=[{...formula(MUF,/must/i,'km'),say:'Must menyatakan kewajiban atau aturan. Mustn\'t menyatakan larangan. Ketuk setiap bentuk rumusnya!'},
+ st('Empat ungkapan ini mirip, tapi artinya berbeda. Ketuk kartunya untuk membalik!',flips(FL.map(f=>[f[0],'',f[1],f[2],f[3]]))),
+ st('Adu cepat! Mustn\'t atau don\'t have to? Jawab sebelum waktunya habis.',`<div class="panel quick"><div class="row" style="justify-content:space-between"><b class="no2"></b><b class="sc2"></b></div><div class="timer"><i></i></div><div class="q"></div><div class="why2" style="min-height:28px;font-weight:800"></div><div class="big2"><button class="r" data-v="mustn't">mustn't</button><button class="n" data-v="don't have to">don't have to</button></div></div>`,el=>{
+  let i=0,sc=0,lock=false;const bar=$('.timer i',el);
+  const show=()=>{if(i>=MDH.length){$('.q',el).innerHTML=`Skor ${sc}/${MDH.length}`;$('.why2',el).innerHTML='';$('.big2',el).innerHTML='<button class="y again" style="grid-column:1/-1">Main lagi</button>';$('.again',el).onclick=()=>{i=0;sc=0;$('.big2',el).innerHTML=`<button class="r" data-v="mustn't">mustn't</button><button class="n" data-v="don't have to">don't have to</button>`;show()};if(sc===MDH.length)confetti();return}
+   lock=false;$('.no2',el).textContent=`Soal ${i+1}/${MDH.length}`;$('.sc2',el).textContent=`Benar ${sc}`;$('.q',el).innerHTML=esc(MDH[i][0]).replace('___','<u>?</u>');$('.why2',el).textContent='';
+   bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition='width 10s linear';bar.style.width='0';later(()=>answer(null),10000)};
+  const answer=v=>{if(lock)return;lock=true;clearT();const ok=v===MDH[i][1];$('.q u',el).textContent=MDH[i][1];$('.why2',el).innerHTML=(ok?'<span style="color:var(--sh)">Benar! </span>':v?'<span style="color:var(--mu)">Kurang tepat. </span>':'<span style="color:var(--mu)">Waktu habis! </span>')+esc(MDH[i][2]);
+   if(ok){sc++;right();star('mdh',i)}else wrong();bar.style.transition='none';later(()=>{i++;show()},2200)};
+  el.onclick=e=>{const b=e.target.closest('.big2 button[data-v]');if(b)answer(b.dataset.v)};show()}),
+ st('Baca rambunya! Pilih must atau mustn\'t untuk setiap rambu.',`<div class="signs">${SIGNS.map((s,i)=>`<div class="sign ${got('signs',i)?'ok':''}" data-i="${i}"><svg viewBox="0 0 100 100" aria-hidden="true">${s[0]}</svg><div class="q">${esc(s[1]).replace('___',`<u>${got('signs',i)?esc(s[2]):''}</u>`)}</div><div class="row opts"><button class="g" data-v="must">must</button><button class="r" data-v="mustn't">mustn't</button></div><div class="ans">${esc(s[3])} ${spk(s[1].replace('___',s[2]))}</div></div>`).join('')}</div>`,el=>{
+  el.onclick=e=>{const b=e.target.closest('.opts button');if(!b)return;const c=b.closest('.sign'),i=+c.dataset.i;if(b.dataset.v===SIGNS[i][2]){c.classList.add('ok');$('u',c).textContent=SIGNS[i][2];right();star('signs',i)}else{wrong('Lihat lagi bentuk rambunya: merah bergaris = larangan, biru = kewajiban.');c.classList.remove('no');void c.offsetWidth;c.classList.add('no')}}})];
+
+/* ---------- level 5: should vs must ---------- */
+const VS={sh:{c:'var(--sh)',bg:'var(--shs)',n:'SHOULD',rows:[['Fungsi','Saran, nasihat (suggestion, advice)'],['Kekuatan','Tidak terlalu kuat: kamu boleh memilih'],['Arti','sebaiknya, seharusnya'],['Negatif',"shouldn't = sebaiknya jangan"],['Contoh','You should bring an umbrella. It looks cloudy.']],w:45},
+ mu:{c:'var(--mu)',bg:'var(--mus)',n:'MUST',rows:[['Fungsi','Kewajiban, aturan (obligation, rule)'],['Kekuatan','Sangat kuat: tidak ada pilihan'],['Arti','harus, wajib'],['Negatif',"mustn't = dilarang, tidak boleh"],['Contoh','You must bring your student card to the exam.']],w:96}};
+const CMP=[["You should sleep early.",'s','Saran: sebaiknya tidur lebih awal (boleh diikuti, boleh tidak).'],["You must stop at a red light.",'m','Aturan: wajib berhenti saat lampu merah.'],["You shouldn't drink cold water when you have a cough.",'s','Sebaiknya jangan.'],["You mustn't smoke in the school area.",'m','Dilarang (melanggar aturan).']];
+const SORT=[["You should sleep early.",'s'],["You must stop at a red light.",'m'],["You shouldn't drink cold water when you have a cough.",'s'],["You mustn't smoke in the school area.",'m'],["You should bring an umbrella. It looks cloudy.",'s'],["You must bring your student card to the exam.",'m'],["You should read books in the library during the break.",'s'],["Students mustn't leave school without permission.",'m'],["You shouldn't buy too many snacks at the canteen.",'s'],["Students must join the flag ceremony every Monday.",'m']];
+const L5=[st('Tekan tombol SHOULD dan MUST bergantian. Perhatikan bagaimana kekuatan dan artinya berubah!',`<div class="bigtog"><button class="sh on" data-k="sh">SHOULD</button><button class="mu" data-k="mu">MUST</button></div><div class="vsbox"></div>
+  <div class="cols" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">${CMP.map(c=>`<div class="panel" style="border-color:${c[1]==='s'?'var(--sh)':'var(--mu)'}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="color:${c[1]==='s'?'var(--sh)':'var(--mu)'}">${esc(c[0])}</b>${spk(c[0])}</div><span style="color:var(--mut);font-weight:700">${esc(c[2])}</span></div>`).join('')}</div>`,el=>{
+  const box=$('.vsbox',el);const draw=k=>{const v=VS[k];$$('.bigtog button',el).forEach(b=>b.classList.toggle('on',b.dataset.k===k));box.style.setProperty('--vc',v.c);box.style.setProperty('--vbg',v.bg);mood(k==='sh'?'#13a05f':'#e2453d','yay');SFX.flip();
+   box.innerHTML=`<h3>${v.n}</h3><dl>${v.rows.map(([a,b],i)=>`<dt>${a}</dt><dd style="animation:pop .4s ${i*.07}s backwards">${esc(b)}${a==='Kekuatan'?`<div class="meter" style="background:#0001;margin-top:6px"><i style="background:${v.c}"></i></div>`:''}${a==='Contoh'?' '+spk(b):''}</dd>`).join('')}</dl>`;
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{$('.meter i',box).style.width=v.w+'%'}))};
+  $$('.bigtog button',el).forEach(b=>b.onclick=()=>draw(b.dataset.k));draw('sh')}),
+ st('Geser kartu ke KIRI kalau saran, ke KANAN kalau aturan. Bisa juga pakai tombol atau panah keyboard.',`<div class="panel" style="text-align:center"><b class="gs"></b><div class="deck"></div><div class="big2" style="max-width:520px;margin:18px auto 0"><button class="g gl">← Saran</button><button class="r gr">Aturan →</button></div><div class="gf" style="min-height:30px;font-weight:800;margin-top:10px"></div></div>`,el=>{
+  const G2={o:shuffle(SORT.map((_,i)=>i)),i:0,ok:0,busy:false},deck=$('.deck',el);
+  const draw=()=>{$('.gs',el).textContent=G2.i<G2.o.length?`Kartu ${G2.i+1} dari ${G2.o.length} · benar ${G2.ok}`:'';
+   if(G2.i>=G2.o.length){deck.innerHTML=`<div class="sc" style="cursor:default"><div><div style="font-size:64px;line-height:1">${G2.ok}/${G2.o.length}</div><div>${G2.ok===G2.o.length?'Sempurna!':'Ayo coba lagi!'}</div><button class="n again" style="margin-top:10px;font-family:Nunito">Main lagi</button></div></div>`;$('.again',el).onclick=()=>{Object.assign(G2,{o:shuffle(SORT.map((_,i)=>i)),i:0,ok:0});$('.gf',el).textContent='';draw()};if(G2.ok===G2.o.length)confetti();return}
+   const nx=G2.o[G2.i+1];deck.innerHTML=(nx!=null?`<div class="sc back">${esc(SORT[nx][0])}</div>`:'')+`<div class="sc top" tabindex="0"><span class="hint hl">SARAN</span><span class="hint hr">ATURAN</span>${esc(SORT[G2.o[G2.i]][0])}</div>`;
+   const c=$('.top',el);let x0=null,dx=0;
+   c.onpointerdown=e=>{x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+   c.onpointermove=e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/16}deg)`;$('.hl',c).style.opacity=dx<-20?1:0;$('.hr',c).style.opacity=dx>20?1:0};
+   c.onpointerup=c.onpointercancel=()=>{if(x0==null)return;x0=null;c.style.transition='';if(dx<-80)ans('s');else if(dx>80)ans('m');else{c.style.transform='';$$('.hint',c).forEach(h=>h.style.opacity=0)}};
+   c.onkeydown=e=>{if(e.key==='ArrowLeft')ans('s');if(e.key==='ArrowRight')ans('m')}};
+  const ans=v=>{if(G2.busy||G2.i>=G2.o.length)return;G2.busy=true;const idx=G2.o[G2.i],ok=SORT[idx][1]===v,c=$('.top',el);c.style.transform=`translateX(${v==='s'?-700:700}px) rotate(${v==='s'?-30:30}deg)`;c.style.opacity=0;
+   if(ok){G2.ok++;right();star('sort',idx);$('.gf',el).innerHTML=`<span style="color:var(--sh)">Tepat! ${SORT[idx][1]==='s'?'Ini saran.':'Ini aturan/larangan.'}</span>`}else{wrong();$('.gf',el).innerHTML=`<span style="color:var(--mu)">Kurang tepat: itu ${SORT[idx][1]==='s'?'saran (should)':'aturan (must)'}.</span>`}
+   later(()=>{G2.i++;G2.busy=false;draw();$('.top',el)?.focus({preventScroll:true})},RM?0:330)};
+  $('.gl',el).onclick=()=>ans('s');$('.gr',el).onclick=()=>ans('m');draw()})];
+
+/* ---------- level 6: town ---------- */
+const PL=[['lib','Library','Perpustakaan',[["You should return books on time.",'Sebaiknya mengembalikan buku tepat waktu.']],[["You mustn't make noise.",'Dilarang membuat kegaduhan.']]],
+['lab','Laboratory','Laboratorium',[["You should read the instructions first.",'Sebaiknya membaca petunjuk terlebih dahulu.']],[["You must wear a lab coat.",'Wajib memakai jas lab.'],["You mustn't touch the chemicals without permission.",'Dilarang menyentuh bahan kimia tanpa izin.']]],
+['mos','Mosque','Masjid',[["You should come early for prayer.",'Sebaiknya datang lebih awal untuk salat.']],[["You must take off your shoes.",'Wajib melepas alas kaki.'],["You mustn't talk loudly.",'Dilarang berbicara keras.']]],
+['road','Road','Jalan',[["You should walk on the sidewalk.",'Sebaiknya berjalan di trotoar.']],[["You must stop at a red light.",'Wajib berhenti saat lampu merah.'],["You mustn't ride a motorbike without a helmet.",'Dilarang naik motor tanpa helm.']]],
+['hos','Hospital','Rumah sakit',[["You should bring some fruit for the patient.",'Sebaiknya membawa buah untuk pasien.']],[["You mustn't smoke.",'Dilarang merokok.'],["You must keep quiet.",'Wajib menjaga ketenangan.']]],
+['home','Home','Rumah',[["You should help your parents clean the house.",'Sebaiknya membantu orang tua membersihkan rumah.']],[["You must ask permission before going out.",'Wajib minta izin sebelum keluar rumah.']]]];
+const RULES=[["Students must come to school before 7.00 a.m.",'Siswa harus datang sebelum pukul 07.00.'],["Students must wear a clean and neat uniform.",'Siswa harus memakai seragam yang bersih dan rapi.'],["Students must join the flag ceremony every Monday.",'Siswa wajib mengikuti upacara bendera setiap Senin.'],["Students mustn't bring sharp weapons to school.",'Siswa dilarang membawa senjata tajam ke sekolah.'],["Students mustn't cheat during tests.",'Siswa dilarang menyontek saat ulangan.'],["Students mustn't leave school without permission.",'Siswa dilarang meninggalkan sekolah tanpa izin.']];
+const HAB=[["You should greet your teachers politely.",'Sebaiknya kamu menyapa guru dengan sopan.'],["You should help your friends who have difficulties.",'Sebaiknya kamu membantu teman yang kesulitan.'],["You should read books in the library during the break.",'Sebaiknya kamu membaca buku di perpustakaan saat istirahat.'],["You shouldn't buy too many snacks at the canteen.",'Sebaiknya kamu tidak membeli terlalu banyak jajanan di kantin.'],["You shouldn't use your phone during the lesson.",'Sebaiknya kamu tidak memakai ponsel saat pelajaran.']];
+const BOARD=[...RULES.map(r=>[r[0],'m',r[1]]),...HAB.map(r=>[r[0],'s',r[1]])];
+const townSVG=()=>{const pos=[[30,30],[290,30],[550,30],[30,270],[290,270],[550,270]];
+  return `<svg class="tw" viewBox="0 0 800 470"><rect width="800" height="470" fill="#bfe6ff"/><rect y="200" width="800" height="70" fill="#5b6178"/><path d="M0 235h800" stroke="#fff" stroke-width="5" stroke-dasharray="30 22"/>
+  <g><rect x="-80" y="212" width="70" height="26" rx="10" fill="#e2453d"/><rect x="-66" y="202" width="36" height="14" rx="6" fill="#9cc1ff"/><circle cx="-64" cy="240" r="8" fill="#1d2340"/><circle cx="-26" cy="240" r="8" fill="#1d2340"/><animateTransform attributeName="transform" type="translate" from="0 0" to="960 0" dur="7s" repeatCount="indefinite"/></g>
+  <g><rect x="880" y="236" width="80" height="26" rx="10" fill="#ffc531"/><rect x="900" y="226" width="40" height="14" rx="6" fill="#9cc1ff"/><circle cx="896" cy="264" r="8" fill="#1d2340"/><circle cx="944" cy="264" r="8" fill="#1d2340"/><animateTransform attributeName="transform" type="translate" from="0 0" to="-1000 0" dur="9s" repeatCount="indefinite"/></g>
+  ${PL.map((p,i)=>`<g class="bld" data-i="${i}" tabindex="0" role="button" aria-label="${p[1]}, ${p[2]}"><svg x="${pos[i][0]}" y="${pos[i][1]}" width="220" height="154" viewBox="0 0 200 140">${PSV[p[0]]()}</svg><rect x="${pos[i][0]+50}" y="${pos[i][1]+140}" width="120" height="30" rx="15" fill="#1d2340"/><text x="${pos[i][0]+110}" y="${pos[i][1]+161}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="16" fill="#fff">${p[1]}</text><g class="chk"><circle cx="${pos[i][0]+210}" cy="${pos[i][1]+12}" r="16" fill="#13a05f" stroke="#fff" stroke-width="3"/><path d="M${pos[i][0]+202} ${pos[i][1]+12}l6 6 10-11" stroke="#fff" stroke-width="4" fill="none"/></g></g>`).join('')}</svg>`};
+const L6=[st('Selamat datang di kota! Ketuk setiap tempat untuk melihat saran (should) dan aturan (must) di sana.',`<div class="town">${townSVG()}</div><div class="panel place-box" style="margin-top:14px"><b>Ketuk sebuah tempat di peta kota.</b></div>`,el=>{
+  const mark=()=>$$('.bld',el).forEach(b=>b.classList.toggle('seen',got('town',b.dataset.i)));mark();
+  const open=i=>{const p=PL[i];SFX.pop();$$('.bld',el).forEach(b=>b.classList.toggle('on',+b.dataset.i===i));star('town',i);mark();
+   $('.place-box',el).innerHTML=`<div class="place"><div class="ill"><svg viewBox="0 0 200 140" role="img" aria-label="${p[2]}">${PSV[p[0]]()}</svg></div><div><h3>${p[1]} <span style="color:var(--mut);font-size:.65em">· ${p[2]}</span></h3><div class="pv">${p[3].map((s,k)=>`<div class="s" style="animation-delay:${k*.1}s"><div style="flex:1"><span class="tag">should</span><b>${esc(s[0])}</b><i>${esc(s[1])}</i></div>${spk(s[0])}</div>`).join('')}${p[4].map((s,k)=>`<div class="m" style="animation-delay:${(k+1)*.12}s"><div style="flex:1"><span class="tag r">${/mustn't/.test(s[0])?"mustn't":'must'}</span><b>${esc(s[0])}</b><i>${esc(s[1])}</i></div>${spk(s[0])}</div>`).join('')}</div></div></div>`;
+   $('.place-box',el).scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})};
+  el.onclick=e=>{const b=e.target.closest('.bld');if(b)open(+b.dataset.i)};el.onkeydown=e=>{const b=e.target.closest('.bld');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+b.dataset.i)}}}),
+ st('Seret setiap catatan ke papan yang benar: tata tertib (must) atau kebiasaan baik (should). Ketuk catatan di papan untuk melihat artinya.',`<div class="tray"></div><div class="boards">${zoneHTML('m','#c9884a','Tata tertib sekolah','must / mustn\'t')}${zoneHTML('s','var(--sh)','Kebiasaan baik','should / shouldn\'t')}</div>`,el=>{
+  sortGame(el,BOARD,0,'board',(i,it)=>`<div class="chip op-able" style="--r:${(i%2?1:-1)*(.6+i%3*.5)}deg">${esc(it[0])}<span class="id">${esc(it[2])}</span></div>`);
+  el.addEventListener('click',e=>{const c=e.target.closest('.zone .chip');if(c){c.classList.toggle('op');SFX.flip()}})})];
+
+/* ---------- level 7: video ---------- */
+const VIDS=[['video/should.mp4','video/should.jpg','1. Should & Should Not','Saran dan nasihat'],['video/must.mp4','video/must.jpg','2. Must & Must Not','Kewajiban dan larangan'],['video/dialog.mp4','video/poster.jpg','3. Contoh Dialog','Ungkapan dalam percakapan']];
+const LIS=['What should I do?','You should …',"You shouldn't …",'You must …',"You mustn't …","Why don't you …?",'How about + V-ing …?',"That's a good idea."];
+const L7=[st('Waktunya menonton! Pilih video, lalu centang ungkapan yang kamu dengar.',`<div class="vids"><div><div class="player"><video controls playsinline preload="metadata"></video></div><h3 class="vt" style="margin-top:12px"></h3></div>
+  <div><div class="pl">${VIDS.map((v,i)=>`<button class="vi" data-i="${i}"><img src="${v[1]}" alt=""><span><b>${esc(v[2])}</b><small>${esc(v[3])}</small></span></button>`).join('')}</div>
+  <div class="panel chk"><h3>Sambil menonton</h3>${LIS.map((l,i)=>`<label><input type="checkbox" id="lis${i}"> ${esc(l)}</label>`).join('')}</div></div></div>`,el=>{
+  const v=$('video',el);let cur=0;const set=(i,play)=>{cur=i;v.poster=VIDS[i][1];v.src=VIDS[i][0];$('.vt',el).textContent=VIDS[i][2];$$('.vi',el).forEach((b,j)=>b.classList.toggle('on',i===j));if(play)v.play().catch(()=>{})};
+  v.addEventListener('play',()=>{star('watch',cur)});$('.pl',el).onclick=e=>{const b=e.target.closest('.vi');if(b){SFX.pop();set(+b.dataset.i,true)}};set(0,false)})];
+
+/* ---------- level 8: dialogues ---------- */
+const DLG=[['Preparing for the exam',[['Sari',"The mid-semester exam is next week. I'm so nervous. [ask|What should I do?]",'Ujian tengah semester minggu depan. Aku gugup sekali. Apa yang sebaiknya aku lakukan?'],['Fikri',"[give|You should make a study schedule.] [give|Why don't you study with me] in the library?",'Kamu sebaiknya membuat jadwal belajar. Bagaimana kalau kamu belajar bersamaku di perpustakaan?'],['Sari',"[res|That's a good idea.] What time?",'Ide bagus. Jam berapa?'],['Fikri',"After school. But remember, [pro|we mustn't eat or drink] in the library.",'Sepulang sekolah. Tapi ingat, kita tidak boleh makan atau minum di perpustakaan.'],['Sari',"OK. [ask|Should I bring] my English dictionary?",'Oke. Apakah sebaiknya aku membawa kamus bahasa Inggris?'],['Fikri',"Yes, you should. And [give|you'd better sleep early] the night before the exam.",'Ya, sebaiknya. Dan sebaiknya kamu tidur lebih awal malam sebelum ujian.'],['Sari',"[res|Thanks for your advice], Fikri.",'Terima kasih atas saranmu, Fikri.']]],
+['New student',[['Nisa',"Hi, I'm Nisa. I'm new here. [ask|Do you have any suggestions] for me?",'Hai, aku Nisa. Aku murid baru. Apakah kamu punya saran untukku?'],['Dafa',"Welcome, Nisa! First, [obl|you must come before seven]. The gate closes at 7.00.",'Selamat datang, Nisa! Pertama, kamu harus datang sebelum jam tujuh. Gerbang ditutup pukul 07.00.'],['Nisa',"I see. What about the uniform?",'Oh begitu. Bagaimana dengan seragam?'],['Dafa',"On Friday [obl|we have to wear batik]. And [pro|you mustn't wear sneakers] with colourful patterns.",'Hari Jumat kita harus memakai batik. Dan kamu tidak boleh memakai sepatu kets bermotif warna-warni.'],['Nisa',"Got it. Anything else?",'Mengerti. Ada lagi?'],['Dafa',"[give|You should join an extracurricular activity.] [give|How about joining] the English Club with me?",'Kamu sebaiknya ikut kegiatan ekstrakurikuler. Bagaimana kalau ikut English Club bersamaku?'],['Nisa',"[res|That sounds fun. I'll try it.]",'Kedengarannya seru. Akan aku coba.']]],
+['A problem with a friend',[['Yoga',"Bayu is angry with me because I broke his pen. [ask|What do you suggest?]",'Bayu marah padaku karena aku merusak pulpennya. Apa saranmu?'],['Laras',"[give|I think you should say sorry] to him.",'Menurutku kamu sebaiknya minta maaf kepadanya.'],['Yoga',"But he doesn't want to talk to me.",'Tapi dia tidak mau bicara denganku.'],['Laras',"[give|If I were you, I would buy him a new pen.] [give|You shouldn't ignore the problem.]",'Kalau aku jadi kamu, aku akan membelikannya pulpen baru. Kamu sebaiknya tidak mengabaikan masalah ini.'],['Yoga',"[res|You're right.] I'll buy him a new one tomorrow.",'Kamu benar. Aku akan membelikannya yang baru besok.']]]];
+const KN={ask:['Asking for suggestions','Meminta saran','var(--ask)'],give:['Giving suggestions','Memberi saran','var(--sh)'],obl:['Obligation (must / have to)','Kewajiban','var(--obl)'],pro:["Prohibition (mustn't)",'Larangan','var(--mu)'],res:['Responding to suggestions','Menanggapi saran','var(--res)']};
+const KQ=[["What should I do?",'ask'],["You should make a study schedule.",'give'],["We mustn't eat or drink in the library.",'pro'],["That's a good idea.",'res'],["You must come before seven.",'obl'],["We have to wear batik.",'obl'],["How about joining the English Club?",'give'],["What do you suggest?",'ask']];
+const dlgStep=k=>st(`Dialog ${k+1}: ${DLG[k][0]}. Perhatikan ungkapan berwarna. Nyalakan terjemahan kalau perlu.`,`<div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><div class="panel"><div class="chat"></div><div class="row" style="margin-top:14px"><button class="n play">▶ Putar lagi</button><button class="trb">Terjemahan</button><button class="hib">Sembunyikan warna</button></div></div><div><h3>Analisis ungkapan</h3><div class="kinds"></div></div></div>`,el=>{
+  const L=DLG[k][1],box=$('.chat',el);box.innerHTML=chatHTML(L);playChat(box);star('dlg',k);
+  $('.play',el).onclick=()=>playChat(box);$('.trb',el).onclick=()=>box.parentNode.classList.toggle('tr');$('.hib',el).onclick=e=>{const p=box.classList.toggle('plain');e.target.textContent=p?'Tampilkan warna':'Sembunyikan warna'};
+  const g={};L.forEach(l=>l[1].replace(/\[(ask|give|obl|pro|res)\|([^\]]+)\]/g,(m,t,x)=>{(g[t]=g[t]||[]).push(x)}));
+  $('.kinds',el).innerHTML=Object.keys(KN).filter(t=>g[t]).map((t,i)=>`<div class="kind" style="--kc:${KN[t][2]};animation:pop .4s ${i*.1}s backwards"><b>${KN[t][0]} · ${KN[t][1]}</b>${g[t].map(esc).join(' · ')}</div>`).join('')});
+const L8=[dlgStep(0),dlgStep(1),dlgStep(2),
+ st('Detektif ungkapan! Termasuk jenis apa ungkapan ini?',`<div class="panel quick"><b class="kn"></b><div class="q"></div><div class="kw" style="min-height:28px;font-weight:800"></div><div class="kbtn">${Object.entries(KN).map(([k,v])=>`<button data-k="${k}" style="--kc:${v[2]}">${v[1]}</button>`).join('')}</div></div>`,el=>{
+  let i=0,lock=false;const show=()=>{if(i>=KQ.length){$('.q',el).textContent='Selesai! Kamu detektif hebat.';$('.kn',el).textContent='';$('.kbtn',el).innerHTML='<button class="y again" style="grid-column:1/-1">Ulangi</button>';$('.again',el).onclick=()=>{i=0;$('.kbtn',el).innerHTML=Object.entries(KN).map(([k,v])=>`<button data-k="${k}" style="--kc:${v[2]}">${v[1]}</button>`).join('');show()};burst(60);return}
+   lock=false;$('.kn',el).textContent=`Ungkapan ${i+1}/${KQ.length}`;$('.q',el).innerHTML=`“${esc(KQ[i][0])}” ${spk(KQ[i][0])}`;$('.kw',el).textContent=''};
+  el.onclick=e=>{const b=e.target.closest('.kbtn button[data-k]');if(!b||lock)return;lock=true;const ok=b.dataset.k===KQ[i][1];
+   $('.kw',el).innerHTML=ok?`<span style="color:var(--sh)">Benar: ${KN[KQ[i][1]][1]}!</span>`:`<span style="color:var(--mu)">Bukan. Jawabannya: ${KN[KQ[i][1]][1]}.</span>`;if(ok){right();star('kind',i)}else wrong();later(()=>{i++;show()},1500)};show()})];
+
+/* ---------- level 9: doctor ---------- */
+const DOC=[["You should to study.",2,"You should study.",'Tidak ada "to" setelah should.'],["She should goes home.",2,"She should go home.",'Setelah should → V1 tanpa -s.'],["He musts wear a tie.",1,"He must wear a tie.",'Must tidak pernah diberi -s.'],["You don't must run here.",1,"You mustn't run here.","Bentuk negatif must → must not / mustn't."],["Do I should bring a pen?",0,"Should I bring a pen?",'Kalimat tanya diawali should, bukan do.'],["How about go to the doctor?",2,"How about going to the doctor?",'Setelah "how about" → V-ing.'],["Tomorrow is a holiday. You mustn't come.",5,"Tomorrow is a holiday. You don't have to come.","Maksudnya tidak perlu, jadi pakai don't have to. Mustn't = dilarang."]];
+const L9=[st('Dokter kalimat! Setiap kalimat punya SATU kata yang salah. Ketuk kata yang sakit untuk menyembuhkannya.',`<div class="panel" style="text-align:center"><b class="dn"></b><div class="qbar"><i></i></div><div class="doc"></div><div class="dx"></div></div>`,el=>{
+  let i=0;const show=()=>{if(i>=DOC.length){$('.dn',el).textContent='';$('.qbar i',el).style.width='100%';$('.doc',el).innerHTML='Semua kalimat sudah sembuh!';$('.dx',el).innerHTML='<button class="y again">Ulangi</button>';$('.again',el).onclick=()=>{i=0;show()};confetti();return}
+   $('.dn',el).textContent=`Pasien ${i+1} dari ${DOC.length}`;$('.qbar i',el).style.width=(i/DOC.length*100)+'%';$('.doc',el).dataset.lock='0';$('.doc',el).innerHTML=DOC[i][0].split(' ').map((w,k)=>`<button data-k="${k}">${esc(w)}</button>`).join('');$('.dx',el).innerHTML=''};
+  el.onclick=e=>{const b=e.target.closest('.doc button');if(!b||$('.doc',el).dataset.lock==='1')return;const d=DOC[i];
+   if(+b.dataset.k===d[1]){$('.doc',el).dataset.lock='1';b.classList.add('bad');right();star('doc',i);$('.dx',el).innerHTML=`<div class="fixed">${esc(d[2])} ${spk(d[2])}</div><div class="why" style="display:inline-block">${esc(d[3])}</div><div style="margin-top:12px"><button class="g nx">Pasien berikutnya →</button></div>`;$('.nx',el).onclick=()=>{i++;show()}}
+   else wrong('Kata itu sehat. Cari yang salah!')};show()})];
+
+/* ---------- level 10: summary ---------- */
+const SUM=[['Should + V1','Untuk memberi saran. Shouldn\'t + V1 berarti sebaiknya jangan.','var(--sh)'],['Ungkapan saran lain',"I think you should …, You'd better …, Why don't you …?, How about + V-ing?, If I were you, I would …",'var(--sh)'],['Must + V1',"Untuk kewajiban dan aturan. Mustn't + V1 untuk larangan.",'var(--mu)'],["Mustn't ≠ don't have to","Mustn't = dilarang. Don't have to = tidak perlu.",'var(--mu)'],['Should lembut, must kuat','Should: boleh memilih. Must: tidak ada pilihan.','var(--obl)'],['Selalu V1','Setelah should dan must: tanpa “to”, tanpa “-s”.','var(--obl)']];
+const L10=[st('Buka keenam amplop rahasia untuk mengulang inti materi!',`<div class="env">${SUM.map((s,i)=>`<button data-i="${i}" class="${got('sum',i)?'op':''}">${got('sum',i)?`<b style="color:${s[2]}">${esc(s[0])}</b><span>${esc(s[1])}</span>`:`Amplop ${i+1}<small style="font-family:Nunito;font-size:14px;color:#fff">Ketuk untuk membuka</small>`}</button>`).join('')}</div>`,el=>{
+  el.onclick=e=>{const b=e.target.closest('.env button');if(!b||b.classList.contains('op'))return;const s=SUM[b.dataset.i];b.classList.add('op');b.innerHTML=`<b style="color:${s[2]}">${esc(s[0])}</b><span>${esc(s[1])}</span>`;SFX.ok();star('sum',b.dataset.i);if($$('.env button.op',el).length===6)later(()=>{say('Kamu siap menghadapi Arena latihan!');burst(60)},400)}})];
+
+/* ---------- level 11: arena ---------- */
+const QZ=[['Dina has a toothache. Her mother says, "You ... go to the dentist."',['should',"shouldn't","mustn't","don't have to"],0,'Sakit gigi → saran pergi ke dokter gigi: should.'],
+["You ... eat too much spicy food. It's bad for your stomach.",['should',"shouldn't",'must','have to'],1,"Buruk untuk perut → sebaiknya jangan: shouldn't."],
+["All students ... wear a tie during the flag ceremony. It's the school rule.",['should not','must',"mustn't","don't have to"],1,'"School rule" → kewajiban: must.'],
+['Look at the notice: "No Smoking." It means you ... smoke here.',['should','must',"mustn't","don't have to"],2,"No Smoking → larangan: mustn't."],
+['A: "I always forget my homework." B: "... write it in a notebook."',["You mustn't","You shouldn't",'You should',"You don't have to"],2,'Memberi saran yang baik: You should.'],
+['Tomorrow is Sunday. We ... go to school.',['must',"mustn't","don't have to",'should'],2,"Hari Minggu → tidak perlu: don't have to."],
+['A: "I want to be healthy." B: "How about ... every morning?"',['jog','jogs','to jog','jogging'],3,'How about + V-ing → jogging.'],
+['Which sentence is correct?',['She should studies hard.','She should study hard.','She should to study hard.','She shoulds study hard.'],1,'Should + V1, tanpa -s dan tanpa to.'],
+['A: "I feel tired after the football match." B: "You\'d better ... a rest."',['take','taking','to take','took'],0,"You'd better + V1 → take."],
+['A: "You should drink more water." B: "... I\'ll bring a bottle every day."',["I don't think so.","That's a good idea.","I'm sorry.",'Not at all.'],1,"Menerima saran → That's a good idea."],
+['"You must stop when the traffic light is red." The sentence expresses ... .',['advice','ability','obligation','willingness'],2,'Must → obligation (kewajiban).'],
+['"If I were you, I would apologize to her." The sentence is used to ... .',['give a suggestion','ask for help','show ability','refuse an offer'],0,'If I were you, I would … → memberi saran.']];
+const FILL=[["You ___ park your motorbike in front of the gate. It's not allowed.","mustn't"],["It's raining heavily. You ___ bring an umbrella.","should"],["Students ___ bring their student card during the exam. It's required.","must"],["You ___ play online games all night. You will be sleepy in class.","shouldn't"],["Visitors ___ take off their shoes before entering the mosque.","must"],["You look pale. You ___ go to the school health room (UKS).","should"],["You ___ throw rubbish into the river.","mustn't"],["You ___ eat breakfast before going to school.","should"]];
+const SUG=[["I lost my wallet at school.","You should report it to the teacher or the school office."],["My English score is low.","Why don't you join an English study group?"],["I always come late to school.","You'd better go to bed earlier and set an alarm."],["My younger brother cries because his toy is broken.","How about fixing the toy together?"],["I want to save money to buy a new bag.","If I were you, I would put some money in a piggy bank every day."]];
+const EXP=[[/if i were you/,'If I were you, I would …'],[/\b(how|what) about\b/,'How about + V-ing'],[/why don'?t you/,"Why don't you …?"],[/(you'd|you had|had) better/,"You'd better …"],[/i think you should/,'I think you should …'],[/\bshould(n'?t| not)?\b/,'should'],[/\bmust(n'?t| not)?\b|have to/,'must / have to']];
+const SIT=['Your friend wants to join a science competition.','Your friend often feels sleepy in class.','Your friend is going on a school trip to a museum.'];
+const CK=['Meminta saran (What should I do? / Do you have any suggestions?)',"Memberi saran dengan should / Why don't you / How about","Menyebut kewajiban dengan must / have to","Menyebut larangan dengan mustn't","Menanggapi saran (That's a good idea. / Thanks for your advice.)"];
+const L11=[st('Babak 1: Pilihan ganda! Jawab berturut-turut untuk membuat combo.',`<div class="panel"><div class="row" style="justify-content:space-between;font-weight:900"><span class="qn"></span><span class="qs"></span></div><div class="qbar"><i></i></div><div class="qbox"></div></div>`,el=>{
+  let i=0,sc=0;const box=$('.qbox',el);
+  const show=()=>{$('.qbar i',el).style.width=(i/QZ.length*100)+'%';$('.qs',el).textContent=`Benar ${sc}`;
+   if(i>=QZ.length){const p=Math.round(sc/QZ.length*100);$('.qn',el).textContent='Hasil';box.innerHTML=`<div class="lvdone"><div style="font-family:'Baloo 2';font-size:80px;font-weight:800;line-height:1">${sc}/${QZ.length}</div><p style="font-weight:900;font-size:20px">Nilai ${p}. ${p===100?'Sempurna!':p>=75?'Bagus sekali!':'Pelajari penjelasannya lalu ulangi.'}</p><button class="n again">Ulangi kuis</button></div>`;$('.again',el).onclick=()=>{i=0;sc=0;show()};if(p===100)confetti();return}
+   const[q,o,a,w]=QZ[i];$('.qn',el).textContent=`Soal ${i+1} dari ${QZ.length}`;
+   box.innerHTML=`<div class="qq">${esc(q)}</div><div class="opts">${o.map((x,j)=>`<button data-j="${j}"><b>${'abcd'[j]}</b>${esc(x)}</button>`).join('')}</div><div class="wy"></div>`;
+   $$('.opts button',box).forEach(b=>b.onclick=()=>{const j=+b.dataset.j;$$('.opts button',box).forEach((x,k)=>{x.disabled=true;if(k===a)x.classList.add('ok')});
+    if(j===a){sc++;right();star('quiz',i)}else{b.classList.add('bad');wrong()}
+    $('.wy',box).innerHTML=`<div class="why">${j===a?'<span style="color:var(--sh)">Benar!</span> ':'<span style="color:var(--mu)">Belum tepat.</span> '}${esc(w)}</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="g nx">${i+1<QZ.length?'Soal berikutnya →':'Lihat hasil'}</button></div>`;$('.nx',box).onclick=()=>{i++;show()}})};show()}),
+ st('Babak 2: Isi titik-titik dengan should, shouldn\'t, must, atau mustn\'t.',`<div>${FILL.map((f,i)=>`<div class="fl ${got('fill',i)?'ok':''}" data-i="${i}"><p>${i+1}. ${esc(f[0]).replace('___',`<u>${got('fill',i)?esc(f[1]):''}</u>`)}</p><div class="row">${['should',"shouldn't",'must',"mustn't"].map(o=>`<button data-v="${esc(o)}" class="${/must/.test(o)?'r':'g'}" style="padding:4px 14px">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>`,el=>{
+  el.onclick=e=>{const b=e.target.closest('.fl button');if(!b)return;const c=b.closest('.fl'),i=+c.dataset.i;if(b.dataset.v===FILL[i][1]){c.classList.add('ok');$('u',c).textContent=FILL[i][1];right();star('fill',i)}else{wrong();b.disabled=true;c.classList.remove('no');void c.offsetWidth;c.classList.add('no')}}}),
+ st('Babak 3: Tulis saran untuk setiap masalah. Gunakan ungkapan yang berbeda-beda, lalu tekan Periksa.',`<div>${SUG.map((s,i)=>`<div class="fl"><p>${i+1}. ${esc(s[0])} ${spk(s[0])}</p><textarea id="sug${i}" aria-label="Saran untuk masalah ${i+1}" placeholder="Tulis saranmu di sini…"></textarea><div class="row" style="margin-top:8px"><button class="g" data-c="${i}">Periksa</button><button data-x="${i}">Lihat contoh</button></div><div class="st" id="sfb${i}" style="margin-top:6px;font-size:15px"></div></div>`).join('')}</div>`,el=>{
+  const used={};const check=i=>{const t=$('#sug'+i).value.trim().toLowerCase().replace(/[’`]/g,"'"),fb=$('#sfb'+i);
+   if(t.split(/\s+/).length<3){fb.innerHTML='<span style="color:var(--mu)">Tulis kalimat saran yang lengkap dulu.</span>';wrong();return}
+   const errs=[[/should to\b|must to\b/,'Tidak ada "to" setelah should/must.'],[/\b(musts|shoulds)\b/,'Modal tidak diberi -s.'],[/\b(should|must|better)(n'?t| not)? (goes|does|has|studies|wants|tries|makes|takes|buys|is|reports|joins)\b/,'Setelah modal gunakan V1 (tanpa -s).'],[/\b(how|what) about (?!\w+ing\b)/,'Setelah How about / What about gunakan V-ing.'],[/why don'?t you \w+ing\b/,"Setelah Why don't you gunakan V1."],[/\bdo (i|you|we|they) should\b/,'Kalimat tanya diawali Should, bukan Do.']];
+   const er=errs.find(e=>e[0].test(t));if(er){fb.innerHTML=`<span style="color:var(--mu)">Periksa lagi: ${esc(er[1])}</span>`;wrong();return}
+   const ex=EXP.find(e=>e[0].test(t));if(!ex){fb.innerHTML=`<span style="color:var(--mu)">Belum ada ungkapan saran. Coba should, Why don't you…, How about…, You'd better…, atau If I were you…</span>`;wrong();return}
+   used[i]=ex[1];const dup=Object.entries(used).some(([k,v])=>+k!==i&&v===ex[1]);
+   fb.innerHTML=`<span style="color:var(--sh)">Bagus! Kamu memakai «${esc(ex[1])}».</span>${ex[1]==='must / have to'?' Ingat: must = kewajiban. Untuk saran, should lebih cocok.':''}${dup?' Coba ungkapan lain agar bervariasi.':''}`;right();star('sug',i)};
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c!=null)check(+b.dataset.c);if(b.dataset.x!=null){const i=+b.dataset.x;$('#sfb'+i).innerHTML=`Contoh: <b>${esc(SUG[i][1])}</b> ${spk(SUG[i][1])}`}}}),
+ st('Babak 4 (kelompok berempat): tulis lima aturan kelas dengan must / mustn\'t dan lima saran dengan should / shouldn\'t. Presentasikan dan pilih yang terbaik!',`<div class="panel" style="overflow-x:auto"><table class="agree"><thead><tr><th>No</th><th style="color:var(--mu)">Class rules (must / mustn't)</th><th style="color:var(--sh)">Advice (should / shouldn't)</th></tr></thead><tbody>${[0,1,2,3,4].map(i=>`<tr><td><b>${i+1}</b></td><td><input type="text" id="ar${i}" placeholder="Students must …" aria-label="Aturan ${i+1}"><div class="st" id="ars${i}"></div></td><td><input type="text" id="aa${i}" placeholder="You should …" aria-label="Saran ${i+1}"><div class="st" id="aas${i}"></div></td></tr>`).join('')}</tbody></table>
+  <div class="row" style="margin-top:10px"><button class="n cp">Salin tabel</button><span class="cpm" style="font-weight:800"></span></div></div>`,el=>{
+  const chk=()=>{let n=0;for(let i=0;i<5;i++){const r=$('#ar'+i).value.toLowerCase(),a=$('#aa'+i).value.toLowerCase(),ro=/\bmust(n'?t| not)?\b/.test(r),ao=/\bshould(n'?t| not)?\b/.test(a);n+=ro+ao;
+    $('#ars'+i).innerHTML=r.trim()?(ro?'<span style="color:var(--sh)">✓ must / mustn\'t</span>':'<span style="color:var(--mu)">Gunakan must / mustn\'t</span>'):'';
+    $('#aas'+i).innerHTML=a.trim()?(ao?'<span style="color:var(--sh)">✓ should / shouldn\'t</span>':'<span style="color:var(--mu)">Gunakan should / shouldn\'t</span>'):''}
+   if(n===10&&!got('agree',0)){star('agree',0);confetti()}};
+  el.addEventListener('input',chk);chk();
+  $('.cp',el).onclick=async()=>{let t="No | Class rules (must / mustn't) | Advice (should / shouldn't)\n";for(let i=0;i<5;i++)t+=`${i+1} | ${$('#ar'+i).value} | ${$('#aa'+i).value}\n`;try{await navigator.clipboard.writeText(t);$('.cpm',el).textContent='Tabel disalin.'}catch(e){$('.cpm',el).textContent='Tidak bisa menyalin otomatis di sini.'}}}),
+ st('Babak 5: Bermain peran berpasangan! Acak situasinya, buat dialog 6–8 baris, latihan 2 menit, lalu peragakan di depan kelas.',`<div class="cols"><div><div class="panel" style="background:var(--navy);color:#fff;text-align:center"><div class="sit" style="font-family:'Baloo 2';font-size:clamp(22px,3vw,30px);font-weight:800;min-height:90px;display:grid;place-items:center">${SIT[0]}</div><button class="y rnd">Acak situasi</button></div>
+  <div class="panel" style="margin-top:12px;text-align:center"><div class="tm" style="font-family:'Baloo 2';font-size:56px;font-weight:800;line-height:1">2:00</div><div class="row" style="justify-content:center;margin-top:8px"><button class="g ts">Mulai</button><button class="tr2">Ulang</button></div></div></div>
+  <div class="panel"><div class="lab">Kerangka dialog</div>${[['A','Hi! I … . <b>What should I do?</b> / <b>Do you have any suggestions?</b>'],['B','<b>I think you should</b> … . <b>Why don\'t you</b> …?'],['A','<b>That\'s a good idea.</b> <b>Should I</b> … ?'],['B','Yes, you should. But remember, <b>you must</b> … .'],['B','And <b>you mustn\'t</b> … .'],['A','<b>Thanks for your advice!</b>']].map(([w,t])=>`<div style="padding:8px 12px;border-radius:12px;background:var(--bg);margin-bottom:6px;font-weight:700"><b>${w}:</b> ${t}</div>`).join('')}
+  <div class="lab">Daftar periksa</div><div class="chk">${CK.map((c,i)=>`<label><input type="checkbox" id="rc${i}"> ${esc(c)}</label>`).join('')}</div></div></div>
+  <details class="panel" style="margin-top:14px"><summary style="font-weight:900;cursor:pointer;min-height:30px">Kunci jawaban untuk guru</summary><p><b>A.</b> 1 a · 2 b · 3 b · 4 c · 5 c · 6 c · 7 d · 8 b · 9 a · 10 b · 11 c · 12 a</p><p><b>B.</b> 1 mustn't · 2 should · 3 must · 4 shouldn't · 5 must · 6 should · 7 mustn't · 8 should</p><p><b>C.</b> (contoh) You should report it to the teacher or the school office. · Why don't you join an English study group? · You'd better go to bed earlier and set an alarm. · How about fixing the toy together? · If I were you, I would put some money in a piggy bank every day.</p><p><b>D &amp; E.</b> Jawaban bervariasi. Periksa ketepatan penggunaan should/shouldn't dan must/mustn't.</p></details>`,el=>{
+  let si=0;$('.rnd',el).onclick=()=>{let n;do n=Math.random()*3|0;while(n===si);si=n;const s=$('.sit',el);s.textContent=SIT[si];s.style.animation='none';void s.offsetWidth;s.style.animation='pop .5s';SFX.spin()};
+  let tl=120,ti=null;const tm=$('.tm',el),show=()=>tm.textContent=`${tl/60|0}:${String(tl%60).padStart(2,'0')}`;
+  $('.ts',el).onclick=e=>{if(ti){clearInterval(ti);ti=null;e.target.textContent='Lanjut';return}e.target.textContent='Jeda';ti=setInterval(()=>{if(!document.body.contains(tm)){clearInterval(ti);return}tl--;show();if(tl<=0){clearInterval(ti);ti=null;e.target.textContent='Mulai';tm.textContent='Waktu habis!';SFX.win()}},1000)};
+  $('.tr2',el).onclick=()=>{clearInterval(ti);ti=null;tl=120;show();$('.ts',el).textContent='Mulai'};
+  el.addEventListener('change',()=>{if(CK.every((_,i)=>$('#rc'+i).checked)&&!got('rp',0)){star('rp',0);confetti()}})})];
+
+/* ---------- levels ---------- */
+const IC={chat:'<path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#fff"/>',
+bulb:'<path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="#fff"/><rect x="8.5" y="18.5" width="7" height="3" rx="1.5" fill="#fff"/>',
+ask:'<circle cx="12" cy="12" r="10" fill="#fff"/><path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 .9-1 1.7" stroke="#0fa3a3" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.4" fill="#0fa3a3"/>',
+stop:'<path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#fff"/><rect x="6" y="10.5" width="12" height="3" rx="1" fill="#e2453d"/>',
+scale:'<path d="M12 3v17M6 21h12M4 7h16M4 7l-3 7h6zM20 7l-3 7h6z" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/>',
+city:'<path d="M2 22V10l6-4v16zM9 22V3h7v19zM17 22V9l5 3v10z" fill="#fff"/>',
+play:'<circle cx="12" cy="12" r="10" fill="#fff"/><path d="M10 8l6 4-6 4z" fill="#d63384"/>',
+chat2:'<path d="M2 4h12v8H7l-3 3v-3H2z" fill="#fff"/><path d="M10 10h12v8h-2v3l-3-3h-7z" fill="#fff" opacity=".75"/>',
+plus:'<rect x="9" y="3" width="6" height="18" rx="2" fill="#fff"/><rect x="3" y="9" width="18" height="6" rx="2" fill="#fff"/>',
+env:'<rect x="2" y="5" width="20" height="14" rx="2" fill="#fff"/><path d="M2 7l10 7 10-7" stroke="#8a5a33" stroke-width="2" fill="none"/>',
+trophy:'<path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#fff"/><path d="M7 5H3a4 4 0 0 0 4 5M17 5h4a4 4 0 0 1-4 5" stroke="#fff" stroke-width="2" fill="none"/><rect x="10" y="13" width="4" height="4" fill="#fff"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#fff"/>'};
+const LV=[['Warm-up','#7a4bd6','chat',['warm'],L1],['Should','#13a05f','bulb',['smash','build'],L2],['Memberi saran','#0fa3a3','ask',['advice','match'],L3],['Must','#e2453d','stop',['mdh','signs'],L4],['Should vs Must','#f08c1f','scale',['sort'],L5],['Jelajah kota','#2563c9','city',['town','board'],L6],['Video','#d63384','play',['watch'],L7],['Dialog','#7a4bd6','chat2',['dlg','kind'],L8],['Dokter kalimat','#0e8f7e','plus',['doc'],L9],['Rangkuman','#8a5a33','env',['sum'],L10],['Arena latihan','#1d2340','trophy',['quiz','fill','sug','agree','rp'],L11]];
+const UNITS=[['Unit 1','Saran dengan should','#13a05f',[0,1,2]],['Unit 2','Aturan dengan must','#e2453d',[3,4]],['Unit 3','Di sekitar kita','#2563c9',[5,6,7]],['Unit 4','Uji kemampuan','#1d2340',[8,9,10]]];
+const lvMax=i=>LV[i][3].reduce((a,g)=>a+GROUPS[g],0),lvGot=i=>LV[i][3].reduce((a,g)=>a+cnt(g),0);
+const lvStars=i=>{const r=lvGot(i)/lvMax(i);return r>=.9?3:r>=.6?2:r>0?1:0};
+const STAR=(on)=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="${on?'#ffc531':'#d9d3c3'}" stroke="${on?'#d99a00':'#bdb6a3'}" stroke-width="1.2"/></svg>`;
+
+/* ---------- map ---------- */
+const DECO=['<svg viewBox="0 0 90 90"><rect x="40" y="50" width="10" height="36" fill="#8a5a33"/><circle cx="45" cy="40" r="28" fill="#13a05f"/><circle cx="34" cy="32" r="8" fill="#35d389"/></svg>',
+ '<svg viewBox="0 0 90 90"><rect x="10" y="34" width="70" height="50" fill="#fff" stroke="#c9d3e6" stroke-width="3"/><path d="M4 36L45 8l41 28z" fill="#e2453d"/><rect x="38" y="56" width="14" height="28" fill="#8a5a33"/><rect x="18" y="46" width="12" height="10" fill="#9cc1ff"/><rect x="60" y="46" width="12" height="10" fill="#9cc1ff"/><rect x="44" y="2" width="2" height="14" fill="#1d2340"/><path d="M46 3h14l-3 4 3 4H46z" fill="#e2453d"/></svg>',
+ '<svg viewBox="0 0 90 90"><rect x="42" y="30" width="6" height="56" fill="#7a8199"/><circle cx="45" cy="26" r="22" fill="#fff" stroke="#e2453d" stroke-width="6"/><path d="M30 26h30" stroke="#e2453d" stroke-width="6"/></svg>',
+ '<svg viewBox="0 0 90 90"><rect x="8" y="40" width="74" height="30" rx="10" fill="#ffc531"/><rect x="16" y="46" width="14" height="12" rx="2" fill="#9cc1ff"/><rect x="36" y="46" width="14" height="12" rx="2" fill="#9cc1ff"/><rect x="56" y="46" width="14" height="12" rx="2" fill="#9cc1ff"/><circle cx="24" cy="72" r="8" fill="#1d2340"/><circle cx="66" cy="72" r="8" fill="#1d2340"/></svg>',
+ '<svg viewBox="0 0 90 90"><rect x="36" y="8" width="18" height="60" rx="6" fill="#1d2340"/><circle cx="45" cy="20" r="6" fill="#ff4b42"/><circle cx="45" cy="38" r="6" fill="#ffc531"/><circle cx="45" cy="56" r="6" fill="#35d389"/><rect x="42" y="68" width="6" height="20" fill="#7a8199"/></svg>'];
+function nextLv(){for(let i=0;i<LV.length;i++)if(lvStars(i)<2)return i;return -1}
+function drawMap(){const nx=nextLv();let k=0;
+ $('#trail').innerHTML='<svg class="path" id="pathSvg"></svg>'+UNITS.map(([u,t,c,ids])=>`<div class="unit" style="background:${c}"><div><small>${u}</small><h2>${t}</h2></div><div style="font-weight:900">${ids.reduce((a,i)=>a+lvStars(i),0)}/${ids.length*3} ★</div></div><div class="nodes">${ids.map(i=>{const s=Math.sin(k*1.3),d=DECO[k%DECO.length];k++;const ls=lvStars(i);
+  return `<div class="nd ${i===nx?'next':''}" style="--x:calc(${s.toFixed(3)} * var(--amp));--c:${LV[i][1]}">${i===nx?'<span class="start-tag">MULAI</span>':''}<button class="node" data-l="${i}" aria-label="Level ${i+1}: ${LV[i][0]}, ${ls} bintang"><svg viewBox="0 0 24 24">${IC[LV[i][2]]}</svg></button><b>${i+1}. ${LV[i][0]}</b><div class="st3">${[0,1,2].map(j=>STAR(j<ls)).join('')}</div><div class="deco" style="${s>0?'right:150px':'left:150px'};top:0">${d}</div></div>`}).join('')}</div>`).join('')+'<div class="walker" id="walker">'+tilo()+'</div>';
+ requestAnimationFrame(()=>{drawPath();placeWalker(S.last||0,false)});
+ const tot=Object.keys(S.got).length;$('#starN').textContent=tot;$('#totS').textContent=tot;$('#maxS').textContent=MAX;
+ $('#rep').innerHTML=LV.map((l,i)=>`<div class="row"><span>${i+1}. ${l[0]}</span><span class="t"><i style="width:${lvGot(i)/lvMax(i)*100}%"></i></span><span>${lvGot(i)}/${lvMax(i)}</span></div>`).join('')}
+function drawPath(){const tr=$('#trail'),svg=$('#pathSvg');if(!tr||!svg)return;const tb=tr.getBoundingClientRect();
+ const pts=$$('.node',tr).map(n=>{const r=n.getBoundingClientRect();return[r.left+r.width/2-tb.left,r.top+r.height/2-tb.top]});if(pts.length<2)return;
+ let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],m=(b+e)/2;d+=` C${a} ${m} ${c} ${m} ${c} ${e}`}
+ svg.setAttribute('viewBox',`0 0 ${tb.width} ${tb.height}`);svg.style.width=tb.width+'px';svg.style.height=tb.height+'px';
+ svg.innerHTML=`<path d="${d}" stroke="var(--line)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="2 18" stroke-linecap="round" opacity=".9"/>`}
+function placeWalker(i,anim){const w=$('#walker'),n=$(`.node[data-l="${i}"]`),tr=$('#trail');if(!w||!n)return;const tb=tr.getBoundingClientRect(),r=n.getBoundingClientRect();
+ w.style.transition=anim?'':'none';w.style.transform=`translate(${r.left-tb.left-70}px,${r.top-tb.top-20}px)`}
+new ResizeObserver(()=>{drawPath();placeWalker(S.last||0,false)}).observe(document.body);
+$('#trail').addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return;const i=+b.dataset.l;SFX.pop();placeWalker(i,true);S.last=i;save();later(()=>openLv(i),RM?0:650)});
+$('#startBtn').onclick=()=>{const n=nextLv();openLv(n<0?0:n)};
+
+/* ---------- level engine ---------- */
+let cur=0,stepI=0,steps=[],tyT=null;
+function say(t){const el=$('#say');clearInterval(tyT);if(RM||!t){el.textContent=t||'';return}let n=0;el.textContent='';tyT=setInterval(()=>{n+=2;el.textContent=t.slice(0,n);if(n>=t.length)clearInterval(tyT)},22)}
+function doneStep(){return st(null,'<div class="lvdone"></div>',el=>{const i=cur,s=lvStars(i);
+  el.firstChild.innerHTML=`<h2 style="font-size:clamp(34px,6vw,56px)">Level ${i+1} selesai!</h2><div class="stars">${[0,1,2].map(j=>STAR(j<s)).join('')}</div><p style="font-weight:900;font-size:20px">${lvGot(i)} dari ${lvMax(i)} bintang di level ini</p>${s<3?'<p style="color:var(--mut);font-weight:700">Kembali ke langkah sebelumnya untuk melengkapi bintangmu.</p>':''}<div style="width:180px;margin:10px auto">${tilo()}</div>`;
+  say(s===3?'Luar biasa! Tiga bintang!':s===2?'Hebat! Sedikit lagi tiga bintang.':'Bagus! Ayo kumpulkan lebih banyak bintang.');later(()=>{confetti()},300)})}
+function openLv(i){cur=i;stepI=0;steps=[...LV[i][4],doneStep()];const lv=$('#level');lv.style.setProperty('--lc',LV[i][1]);$('#lvTitle').textContent=`${i+1}. ${LV[i][0]}`;combo=0;$('#combo').classList.remove('on');
+ lv.classList.add('open');document.body.style.overflow='hidden';render(1)}
+function closeLv(){clearT();clearInterval(tyT);try{speechSynthesis.cancel()}catch(e){}$('#level').classList.remove('open');document.body.style.overflow='';$('#stage').innerHTML='';drawMap()}
+function render(dir){clearT();try{speechSynthesis.cancel()}catch(e){}const s=steps[stepI],stg=$('#stage');
+ $('#dots').innerHTML=steps.map((_,j)=>`<i class="${j===stepI?'on':j<stepI?'done':''}"></i>`).join('');
+ stg.className='stage'+(dir<0?' back':'');void stg.offsetWidth;stg.innerHTML=`<div class="stin">${s.html}</div>`;
+ mood(LV[cur][1]);say(s.say);const el=stg.firstChild;
+ $$('input[type=text],textarea,input[type=checkbox]',el).forEach(x=>{const v=S.inp[x.id];if(x.id&&v!=null){if(x.type==='checkbox')x.checked=v;else x.value=v}});
+ s.mount&&s.mount(el);
+ $('#prev').disabled=stepI===0;const last=stepI===steps.length-1;$('#next').textContent=last?(cur<LV.length-1?'Level berikutnya →':'Ke peta'):'Lanjut →';
+ $('#lvBody').scrollTop=0}
+$('#next').onclick=()=>{SFX.pop();if(stepI<steps.length-1){stepI++;render(1)}else if(cur<LV.length-1){S.last=cur+1;save();openLv(cur+1)}else closeLv()};
+$('#prev').onclick=()=>{if(stepI>0){SFX.pop();stepI--;render(-1)}};
+$('#lvClose').onclick=closeLv;$('#home').onclick=()=>{if($('#level').classList.contains('open'))closeLv();scrollTo({top:0,behavior:'smooth'})};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#level').classList.contains('open'))closeLv()});
+document.addEventListener('input',e=>{const x=e.target;if(x.id&&x.matches('input[type=text],textarea')){S.inp[x.id]=x.value;save()}});
+document.addEventListener('change',e=>{const x=e.target;if(x.id&&x.type==='checkbox'){S.inp[x.id]=x.checked;save()}});
+let rs=0;$('#resetAll').onclick=e=>{if(!rs){rs=1;e.target.textContent='Yakin? Semua bintang hilang. Klik lagi';setTimeout(()=>{rs=0;e.target.textContent='Mulai ulang semua'},3000);return}S={got:{},inp:{},snd:S.snd,last:0};save();rs=0;e.target.textContent='Mulai ulang semua';drawMap();toast('Progres dikosongkan')};
+
+const h=window.claude?.hot;if(h&&h.snapshot)h.snapshot(()=>({S,cur,stepI,open:$('#level').classList.contains('open')}));
+const boot=d=>{if(d&&d.S&&d.S.got)S=Object.assign(S,d.S);drawMap();drawSnd();if(d&&d.open){openLv(d.cur||0);stepI=Math.min(d.stepI||0,steps.length-1);render(1)}};
+if(h&&h.ready)h.ready(boot);else boot(null);
+}
+</script>
+</body>
+</html>
